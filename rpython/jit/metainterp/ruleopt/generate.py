@@ -8,10 +8,14 @@ def main(argv):
     here = os.path.dirname(__file__)
     def_file = os.path.join(here, "real.rules")
     out_file = os.path.join(here, "..", "optimizeopt", "autogenintrules.py")
+    skip_proof = "--skip-proof" in argv[1:]
     with open(def_file) as f:
         content = f.read()
     try:
-        ast = proof.prove_source(content)
+        if skip_proof:
+            ast = parse.parse(content)
+        else:
+            ast = proof.prove_source(content)
     except (ParsingError, LexingError) as e:
         pos = e.getsourcepos()
         print("Parse error in line %s:" % pos.lineno)
