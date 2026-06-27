@@ -384,3 +384,2479 @@ neg_neg: int_neg(int_neg(x))
 #    check C1 == C3 + C2
 #    check C4 == (1 << C2) - 1
 #    => uint_rshift(x, C3)
+transopt_add1_shl1_sub2_eqv_shl1: int_sub(int_lshift(int_add(x, 1), 1), 2)
+    => int_lshift(x, 1)
+
+transopt_add_add_sub_simp: int_add(x, int_add(y, int_sub(z, x)))
+    => int_add(y, z)
+
+transopt_add_and_neg2_one_eqv_or_one: int_add(int_and(x, -2), 1)
+    => int_or(x, 1)
+
+transopt_add_cmp_eqv_add_comm_3: int_eq(int_add(y, C1), int_add(C2, z))
+    C = C2 + 2
+    check z.known_eq_const(C1 + 2)
+    => int_eq(y, C)
+
+transopt_add_comm_eqv_true: int_eq(int_add(x, y), int_add(y, x))
+    => 1
+
+transopt_add_complement_const_neg1: int_add(int_invert(x), x)
+    => -1
+
+transopt_add_const1_complement_neg: int_add(1, int_invert(x))
+    => int_neg(x)
+
+transopt_add_const_eqv_cmp_shift: int_eq(int_add(x, C1), C2)
+    C = C2 - C1
+    => int_eq(x, C)
+
+transopt_add_const_fold: int_add(int_add(x, C1), C2)
+    C = C1 + C2
+    => int_add(x, C)
+
+transopt_add_const_reassociate: int_add(C1, int_add(y, C2))
+    C = C1 + C2
+    => int_add(y, C)
+
+transopt_add_const_shl_sub_eqv_shl_2: int_sub(int_lshift(int_add(x, C1), 2), z)
+    check z.known_eq_const(C1 << 2)
+    => int_lshift(x, 2)
+
+transopt_add_const_shl_sub_eqv_shl_4: int_sub(int_lshift(int_add(x, C1), 2), C2)
+    check C2 == C1 << 2
+    => int_lshift(x, 2)
+
+transopt_add_eq_eqv_eq: int_eq(int_add(x, z), int_add(y, z))
+    => int_eq(x, y)
+
+transopt_add_eq_lhs_eqv_rhs_zero: int_eq(int_add(x, y), x)
+    => int_eq(y, 0)
+
+transopt_add_eq_self_iff_zero: int_eq(int_add(y, x), x)
+    => int_eq(y, 0)
+
+transopt_add_mul_eqv_mul_sum: int_add(x, int_mul(x, C1))
+    C = C1 + 1
+    => int_mul(x, C)
+
+transopt_add_ne_eqv_ne_zero: int_ne(int_add(x, y), y)
+    => int_ne(x, 0)
+
+transopt_add_neg_to_sub: int_add(x, int_neg(y))
+    => int_sub(x, y)
+
+transopt_add_not_eqv_sub: int_add(int_add(x, 1), int_xor(y, -1))
+    => int_sub(x, y)
+
+transopt_add_shl_consts_eqv_shl_sum_1: int_add(int_lshift(C1, x), int_lshift(C2, x))
+    C = C1 + C2
+    => int_lshift(C, x)
+
+transopt_add_sub_add_simplify: int_add(int_sub(x, y), int_add(y, z))
+    => int_add(x, z)
+
+transopt_add_sub_add_simplify_1: int_add(int_sub(C1, y), int_add(y, C2))
+    C = C1 + C2
+    => C
+
+transopt_add_sub_and_eqv_or: int_sub(int_add(x, y), int_and(x, y))
+    => int_or(x, y)
+
+transopt_add_sub_and_eqv_or: int_sub(int_add(y, x), int_and(x, y))
+    => int_or(y, x)
+
+transopt_add_sub_commute_const: int_add(C1, int_sub(C2, y))
+    C = C1 + C2
+    => int_sub(C, y)
+
+transopt_add_sub_const_cancel: int_sub(int_add(x, y), y)
+    => x
+
+transopt_add_sub_const_commute: int_add(C1, int_sub(y, C2))
+    C = C1 - C2
+    => int_add(y, C)
+
+transopt_add_sub_const_fold: int_sub(int_add(x, C1), C2)
+    C = C1 - C2
+    => int_add(x, C)
+
+transopt_add_sub_neg_eqv_neg: int_sub(x, int_add(x, y))
+    => int_sub(0, y)
+
+transopt_add_sub_neg_eqv_neg_1: int_sub(x, int_add(x, C1))
+    C = 0 - C1
+    => C
+
+transopt_add_sub_or_eqv_and: int_sub(int_add(x, y), int_or(x, y))
+    => int_and(x, y)
+
+transopt_add_sub_or_eqv_and: int_sub(int_add(y, x), int_or(x, y))
+    => int_and(y, x)
+
+transopt_add_zero_left_1: int_add(y, x)
+    check y.known_eq_const(0)
+    => x
+
+transopt_add_zero_left_2: int_add(C1, x)
+    check C1 == 0
+    => x
+
+transopt_add_zero_right_1: int_add(x, y)
+    check y.known_eq_const(0)
+    => x
+
+transopt_add_zero_right_2: int_add(x, C1)
+    check C1 == 0
+    => x
+
+transopt_and_after_shl_minus_two_eqv_shl: int_and(int_lshift(x, 3), -2)
+    => int_lshift(x, 3)
+
+transopt_and_assoc_idempotent: int_and(y, int_and(x, y))
+    => int_and(x, y)
+
+transopt_and_eq_and_true_upperbound_1: int_and(int_eq(x, -1), uint_ge(x, y))
+    => int_eq(x, -1)
+
+transopt_and_eq_cmp_eq_m1_ugt_zero_1: int_and(int_eq(x, -1), uint_gt(y, x))
+    => 0
+
+transopt_and_eq_impossible_eqv_false_1: int_eq(int_and(x, C1), C2)
+    check C2 & ~C1 != 0
+    => int_ne(x, x)
+
+transopt_and_even_mask_eq_one_eqv_false_1: int_eq(int_and(x, C1), 1)
+    check C1 & 1 == 0
+    => int_eq(0, 1)
+
+transopt_and_even_mask_ne_one_eqv_true_1: int_ne(int_and(x, C1), 1)
+    check C1 & 1 == 0
+    => int_eq(C1, C1)
+
+transopt_and_even_mask_ne_one_eqv_true_2: int_ne(int_and(x, C1), 1)
+    check C1 & 1 == 0
+    => int_eq(0, 0)
+
+transopt_and_ge_gt_ge_gt_max_16: int_and(int_ge(x, C1), int_ge(x, z))
+    check z.known_le_const(C1)
+    => int_ge(x, C1)
+
+transopt_and_ge_gt_ge_gt_max_1: int_and(int_ge(x, y), int_ge(x, z))
+    check z.known_le(y)
+    => int_ge(x, y)
+
+transopt_and_ge_gt_ge_gt_max_24: int_and(int_ge(x, y), int_ge(x, C1))
+    check y.known_ge_const(C1)
+    => int_ge(x, y)
+
+transopt_and_ge_gt_ge_gt_max_32: int_and(int_ge(x, C1), int_ge(x, C2))
+    check C1 >= C2
+    => int_ge(x, C1)
+
+transopt_and_ge_gt_ge_gt_min_16: int_and(int_ge(x, C1), int_ge(x, z))
+    check z.known_ge_const(C1)
+    => int_ge(x, z)
+
+transopt_and_ge_gt_ge_gt_min_1: int_and(int_ge(x, y), int_ge(x, z))
+    check y.known_le(z)
+    => int_ge(x, z)
+
+transopt_and_ge_gt_ge_gt_min_24: int_and(int_ge(x, y), int_ge(x, C1))
+    check y.known_le_const(C1)
+    => int_ge(x, C1)
+
+transopt_and_ge_gt_ge_gt_min_32: int_and(int_ge(x, C1), int_ge(x, C2))
+    check C2 >= C1
+    => int_ge(x, C2)
+
+transopt_and_ge_le_disjoint_12: int_and(int_ge(x, y), int_le(x, C1))
+    check y.known_gt_const(C1)
+    => 0
+
+transopt_and_ge_le_disjoint_16: int_and(int_ge(x, C1), int_le(x, C2))
+    check C1 > C2
+    => 0
+
+transopt_and_ge_le_disjoint_1: int_and(int_ge(x, y), int_le(x, z))
+    check y.known_gt(z)
+    => 0
+
+transopt_and_ge_le_disjoint_8: int_and(int_ge(x, C1), int_le(x, z))
+    check z.known_lt_const(C1)
+    => 0
+
+transopt_and_ge_le_singleton: int_and(int_ge(x, y), int_le(x, y))
+    => int_eq(x, y)
+
+transopt_and_ge_le_singleton_3: int_and(uint_ge(x, y), uint_le(x, y))
+    => int_eq(x, y)
+
+transopt_and_ge_lt_disjoint_12: int_and(int_ge(x, y), int_lt(x, C1))
+    check y.known_ge_const(C1)
+    => 0
+
+transopt_and_ge_lt_disjoint_16: int_and(int_ge(x, C1), int_lt(x, C2))
+    check C1 >= C2
+    => 0
+
+transopt_and_ge_lt_disjoint_1: int_and(int_ge(x, y), int_lt(x, z))
+    check z.known_le(y)
+    => 0
+
+transopt_and_ge_lt_disjoint_8: int_and(int_ge(x, C1), int_lt(x, z))
+    check z.known_le_const(C1)
+    => 0
+
+transopt_and_gt1_ne2_eqv_gt2_15: int_and(uint_gt(x, y), int_ne(x, z))
+    check y.known_eq_const(1)
+    check z.known_eq_const(2)
+    => uint_gt(x, z)
+
+transopt_and_gt1_ne2_eqv_gt2_17: int_and(int_gt(x, C1), int_ne(x, z))
+    check C1 == 1
+    check z.known_eq_const(2)
+    => int_gt(x, z)
+
+transopt_and_gt1_ne2_eqv_gt2_23: int_and(uint_gt(x, C1), int_ne(x, z))
+    check C1 == 1
+    check z.known_eq_const(2)
+    => uint_gt(x, z)
+
+transopt_and_gt1_ne2_eqv_gt2_25: int_and(int_gt(x, y), int_ne(x, C1))
+    check y.known_eq_const(1)
+    check C1 == 2
+    => int_gt(x, C1)
+
+transopt_and_gt1_ne2_eqv_gt2_31: int_and(uint_gt(x, y), int_ne(x, C1))
+    check y.known_eq_const(1)
+    check C1 == 2
+    => uint_gt(x, C1)
+
+transopt_and_gt1_ne2_eqv_gt2_32: int_and(int_gt(x, C1), int_ne(x, C2))
+    check C1 == 1
+    check C2 == 2
+    => int_gt(x, C2)
+
+transopt_and_gt1_ne2_eqv_gt2_35: int_and(uint_gt(x, C1), int_ne(x, C2))
+    check C1 == 1
+    check C2 == 2
+    => uint_gt(x, C2)
+
+transopt_and_gt1_ne2_eqv_gt2_3: int_and(int_gt(x, y), int_ne(x, z))
+    check y.known_eq_const(1)
+    check z.known_eq_const(2)
+    => int_gt(x, z)
+
+transopt_and_gt_ge_gt_ge_max_16: int_and(int_gt(x, C1), int_gt(x, z))
+    check z.known_lt_const(C1)
+    => int_gt(x, C1)
+
+transopt_and_gt_ge_gt_ge_max_1: int_and(int_gt(x, y), int_gt(x, z))
+    check y.known_gt(z)
+    => int_gt(x, y)
+
+transopt_and_gt_ge_gt_ge_max_24: int_and(int_gt(x, y), int_gt(x, C1))
+    check y.known_gt_const(C1)
+    => int_gt(x, y)
+
+transopt_and_gt_ge_gt_ge_max_32: int_and(int_gt(x, C1), int_gt(x, C2))
+    check C1 > C2
+    => int_gt(x, C1)
+
+transopt_and_gt_ge_gt_ge_min_16: int_and(int_gt(x, C1), int_gt(x, z))
+    check z.known_gt_const(C1)
+    => int_gt(x, z)
+
+transopt_and_gt_ge_gt_ge_min_1: int_and(int_gt(x, y), int_gt(x, z))
+    check z.known_gt(y)
+    => int_gt(x, z)
+
+transopt_and_gt_ge_gt_ge_min_24: int_and(int_gt(x, y), int_gt(x, C1))
+    check y.known_lt_const(C1)
+    => int_gt(x, C1)
+
+transopt_and_gt_ge_gt_ge_min_32: int_and(int_gt(x, C1), int_gt(x, C2))
+    check C2 > C1
+    => int_gt(x, C2)
+
+transopt_and_gt_le_disjoint_12: int_and(int_gt(x, y), int_le(x, C1))
+    check y.known_gt_const(C1)
+    => 0
+
+transopt_and_gt_le_disjoint_16: int_and(int_gt(x, C1), int_le(x, C2))
+    check C1 > C2
+    => 0
+
+transopt_and_gt_le_disjoint_1: int_and(int_gt(x, y), int_le(x, z))
+    check y.known_gt(z)
+    => 0
+
+transopt_and_gt_le_disjoint_8: int_and(int_gt(x, C1), int_le(x, z))
+    check z.known_lt_const(C1)
+    => 0
+
+transopt_and_gt_lt_disjoint_12: int_and(int_gt(x, y), int_lt(x, C1))
+    check y.known_ge_const(C1)
+    => 0
+
+transopt_and_gt_lt_disjoint_16: int_and(int_gt(x, C1), int_lt(x, C2))
+    check C1 >= C2
+    => 0
+
+transopt_and_gt_lt_disjoint_1: int_and(int_gt(x, y), int_lt(x, z))
+    check z.known_le(y)
+    => 0
+
+transopt_and_gt_lt_disjoint_8: int_and(int_gt(x, C1), int_lt(x, z))
+    check z.known_le_const(C1)
+    => 0
+
+transopt_and_icmp_eq_mask_impossible_eqv_false_1: int_eq(int_and(x, C1), C2)
+    check C2 & C1 != C2
+    => int_eq(0, 1)
+
+transopt_and_idempotent_bool: int_and(int_and(x, y), x)
+    => int_and(x, y)
+
+transopt_and_le_ge_disjoint_12: int_and(int_le(x, y), int_ge(x, C1))
+    check y.known_lt_const(C1)
+    => 0
+
+transopt_and_le_ge_disjoint_16: int_and(int_le(x, C1), int_ge(x, C2))
+    check C1 < C2
+    => 0
+
+transopt_and_le_ge_disjoint_1: int_and(int_le(x, y), int_ge(x, z))
+    check z.known_gt(y)
+    => 0
+
+transopt_and_le_ge_disjoint_8: int_and(int_le(x, C1), int_ge(x, z))
+    check z.known_gt_const(C1)
+    => 0
+
+transopt_and_le_ge_singleton: int_and(int_le(x, y), int_ge(x, y))
+    => int_eq(x, y)
+
+transopt_and_le_ge_singleton_3: int_and(uint_le(x, y), uint_ge(x, y))
+    => int_eq(x, y)
+
+transopt_and_le_gt_disjoint_12: int_and(int_le(x, y), int_gt(x, C1))
+    check y.known_le_const(C1)
+    => 0
+
+transopt_and_le_gt_disjoint_16: int_and(int_le(x, C1), int_gt(x, C2))
+    check C1 <= C2
+    => 0
+
+transopt_and_le_gt_disjoint_1: int_and(int_le(x, y), int_gt(x, z))
+    check y.known_le(z)
+    => 0
+
+transopt_and_le_gt_disjoint_8: int_and(int_le(x, C1), int_gt(x, z))
+    check z.known_ge_const(C1)
+    => 0
+
+transopt_and_le_lt_le_lt_max_16: int_and(int_le(x, C1), int_le(x, z))
+    check z.known_le_const(C1)
+    => int_le(x, z)
+
+transopt_and_le_lt_le_lt_max_1: int_and(int_le(x, y), int_le(x, z))
+    check z.known_le(y)
+    => int_le(x, z)
+
+transopt_and_le_lt_le_lt_max_24: int_and(int_le(x, y), int_le(x, C1))
+    check y.known_ge_const(C1)
+    => int_le(x, C1)
+
+transopt_and_le_lt_le_lt_max_32: int_and(int_le(x, C1), int_le(x, C2))
+    check C2 <= C1
+    => int_le(x, C2)
+
+transopt_and_le_lt_le_lt_min_16: int_and(int_le(x, C1), int_le(x, z))
+    check z.known_ge_const(C1)
+    => int_le(x, C1)
+
+transopt_and_le_lt_le_lt_min_1: int_and(int_le(x, y), int_le(x, z))
+    check y.known_le(z)
+    => int_le(x, y)
+
+transopt_and_le_lt_le_lt_min_24: int_and(int_le(x, y), int_le(x, C1))
+    check y.known_le_const(C1)
+    => int_le(x, y)
+
+transopt_and_le_lt_le_lt_min_32: int_and(int_le(x, C1), int_le(x, C2))
+    check C1 <= C2
+    => int_le(x, C1)
+
+transopt_and_lsh_zero_1: int_and(C1, int_lshift(x, C2))
+    check C1 >> C2 == 0
+    => 0
+
+transopt_and_lt_ge_disjoint_12: int_and(int_lt(x, y), int_ge(x, C1))
+    check y.known_lt_const(C1)
+    => 0
+
+transopt_and_lt_ge_disjoint_16: int_and(int_lt(x, C1), int_ge(x, C2))
+    check C1 < C2
+    => 0
+
+transopt_and_lt_ge_disjoint_1: int_and(int_lt(x, y), int_ge(x, z))
+    check z.known_gt(y)
+    => 0
+
+transopt_and_lt_ge_disjoint_8: int_and(int_lt(x, C1), int_ge(x, z))
+    check z.known_gt_const(C1)
+    => 0
+
+transopt_and_lt_gt_disjoint_12: int_and(int_lt(x, y), int_gt(x, C1))
+    check y.known_le_const(C1)
+    => 0
+
+transopt_and_lt_gt_disjoint_16: int_and(int_lt(x, C1), int_gt(x, C2))
+    check C1 <= C2
+    => 0
+
+transopt_and_lt_gt_disjoint_1: int_and(int_lt(x, y), int_gt(x, z))
+    check y.known_le(z)
+    => 0
+
+transopt_and_lt_gt_disjoint_8: int_and(int_lt(x, C1), int_gt(x, z))
+    check z.known_ge_const(C1)
+    => 0
+
+transopt_and_lt_le_lt_le_max_16: int_and(int_lt(x, C1), int_lt(x, z))
+    check z.known_lt_const(C1)
+    => int_lt(x, z)
+
+transopt_and_lt_le_lt_le_max_1: int_and(int_lt(x, y), int_lt(x, z))
+    check y.known_gt(z)
+    => int_lt(x, z)
+
+transopt_and_lt_le_lt_le_max_24: int_and(int_lt(x, y), int_lt(x, C1))
+    check y.known_gt_const(C1)
+    => int_lt(x, C1)
+
+transopt_and_lt_le_lt_le_max_32: int_and(int_lt(x, C1), int_lt(x, C2))
+    check C2 < C1
+    => int_lt(x, C2)
+
+transopt_and_lt_le_lt_le_min_16: int_and(int_lt(x, C1), int_lt(x, z))
+    check z.known_gt_const(C1)
+    => int_lt(x, C1)
+
+transopt_and_lt_le_lt_le_min_1: int_and(int_lt(x, y), int_lt(x, z))
+    check z.known_gt(y)
+    => int_lt(x, y)
+
+transopt_and_lt_le_lt_le_min_24: int_and(int_lt(x, y), int_lt(x, C1))
+    check y.known_lt_const(C1)
+    => int_lt(x, y)
+
+transopt_and_lt_le_lt_le_min_32: int_and(int_lt(x, C1), int_lt(x, C2))
+    check C1 < C2
+    => int_lt(x, C1)
+
+transopt_and_mask_and_2: int_and(int_and(x, C1), C2)
+    check C1 & C2 == C2
+    => int_and(x, C2)
+
+transopt_and_mask_distinct_bits_eqv_zero_1: int_and(int_and(x, C1), C2)
+    check C1 & C2 == 0
+    => 0
+
+transopt_and_mask_xor_2: int_and(int_xor(x, C1), C2)
+    check C1 & C2 == 0
+    => int_and(x, C2)
+
+transopt_and_minus1_eqv_id: int_and(x, -1)
+    => x
+
+transopt_and_ne_mask_impossible_eqv_true_1: int_ne(int_and(x, C1), C2)
+    check C2 & C1 != C2
+    => int_eq(C2, C2)
+
+transopt_and_ne_negone_eqv_true_1: int_ne(int_and(x, C1), -1)
+    check C1 != -1
+    => int_eq(x, x)
+
+transopt_and_neg16_eqv_ugt_neg17_3: int_eq(int_and(x, y), y)
+    check y.known_eq_const(-16)
+    => uint_gt(x, -17)
+
+transopt_and_neg16_eqv_ugt_neg17_5: int_eq(int_and(x, C1), C1)
+    check C1 == -16
+    => uint_gt(x, -17)
+
+transopt_and_not_or_zero: int_and(x, int_invert(int_or(y, x)))
+    => 0
+
+transopt_and_not_xor_simplify: int_and(x, int_invert(int_xor(x, y)))
+    => int_and(x, y)
+
+transopt_and_one_lshr_eqv_lshr: int_and(int_rshift(1, x), 1)
+    => int_rshift(1, x)
+
+transopt_and_one_lshr_eqv_lshr_1: int_and(int_rshift(1, x), 1)
+    => uint_rshift(1, x)
+
+transopt_and_one_lshr_eqv_lshr_2: int_and(uint_rshift(1, x), 1)
+    => int_rshift(1, x)
+
+transopt_and_one_lshr_eqv_lshr_3: int_and(uint_rshift(1, x), 1)
+    => uint_rshift(1, x)
+
+transopt_and_or_add_eqv_add: int_add(int_and(x, y), int_or(x, y))
+    => int_add(x, y)
+
+transopt_and_or_and_absorb: int_and(int_or(x, y), int_and(x, z))
+    => int_and(x, z)
+
+transopt_and_or_idempotent_eqv_id: int_or(x, int_and(x, y))
+    => x
+
+transopt_and_or_inverted_absorb: int_and(int_or(int_invert(x), y), x)
+    => int_and(x, y)
+
+transopt_and_or_mask_combine_1: int_or(int_and(x, C1), int_and(x, C2))
+    C = C1 | C2
+    => int_and(x, C)
+
+transopt_and_or_not_eqv_and: int_and(y, int_or(int_invert(y), x))
+    => int_and(y, x)
+
+transopt_and_or_one_eqv_one: int_or(int_and(x, 1), 1)
+    => 1
+
+transopt_and_or_xor_not_eqv_and: int_and(int_or(x, int_xor(y, -1)), y)
+    => int_and(x, y)
+
+transopt_and_rsh_mask_zero_3: int_and(C1, uint_rshift(x, C2))
+    check C1 << C2 == 0
+    => 0
+
+transopt_and_self_or_not_eqv_and: int_and(y, int_or(x, int_invert(y)))
+    => int_and(y, x)
+
+transopt_and_shl_commute_1: int_and(int_lshift(C1, z), int_lshift(C2, z))
+    C = C1 & C2
+    => int_lshift(C, z)
+
+transopt_and_shl_lshr_comm_7: uint_rshift(int_and(C1, int_lshift(x, C2)), C2)
+    C = C1 >>u C2
+    => int_and(C, x)
+
+transopt_and_shr_distribute_11: int_and(int_rshift(C1, z), uint_rshift(C2, z))
+    C = C1 & C2
+    => uint_rshift(C, z)
+
+transopt_and_shr_distribute_13: int_and(uint_rshift(C1, z), int_rshift(C2, z))
+    C = C1 & C2
+    => uint_rshift(C, z)
+
+transopt_and_shr_distribute_15: int_and(uint_rshift(C1, z), uint_rshift(C2, z))
+    C = C1 & C2
+    => uint_rshift(C, z)
+
+transopt_and_shr_distribute_8: int_and(int_rshift(C1, z), int_rshift(C2, z))
+    C = C1 & C2
+    => int_rshift(C, z)
+
+transopt_and_split_mask_add_eqv_and_union_mask_3: int_add(int_and(x, C1), int_and(x, C2))
+    C = C1 | C2
+    check C1 & C2 == 0
+    => int_and(x, C)
+
+transopt_and_uge_eq_neg1_reduce_1: int_and(uint_ge(x, y), int_eq(x, -1))
+    => int_eq(x, -1)
+
+transopt_and_ugt_eq_neg1_false_1: int_and(uint_gt(y, x), int_eq(x, -1))
+    => 0
+
+transopt_and_ult8_to_or_ult8_31: int_and(uint_lt(C1, z), uint_lt(C2, z))
+    C = C1 | C2
+    check z.known_eq_const(8)
+    => uint_lt(C, z)
+
+transopt_and_xor_add_eqv_or: int_add(int_and(y, x), int_xor(y, x))
+    => int_or(y, x)
+
+transopt_and_xor_mask_eqv_xor_and_mask_1: int_xor(int_and(z, C1), int_and(z, C2))
+    C = C1 ^ C2
+    => int_and(z, C)
+
+transopt_and_xor_or_eqv_or: int_or(int_and(y, x), int_xor(y, x))
+    => int_or(y, x)
+
+transopt_and_xor_xor_eqv_or: int_xor(int_and(x, y), int_xor(y, x))
+    => int_or(x, y)
+
+transopt_and_zero: int_and(x, 0)
+    => 0
+
+transopt_and_zero_left: int_and(0, x)
+    => 0
+
+transopt_ashr_eq_minus1_iff_ugt_minus5_1: int_eq(int_rshift(x, 2), -1)
+    => uint_gt(x, -5)
+
+transopt_ashr_neg128_eqv_zero_cmp_1: int_eq(int_rshift(y, x), y)
+    check y.known_eq_const(-128)
+    => int_eq(x, 0)
+
+transopt_ashr_neg128_eqv_zero_cmp_3: int_eq(uint_rshift(y, x), y)
+    check y.known_eq_const(-128)
+    => int_eq(x, 0)
+
+transopt_ashr_neg128_eqv_zero_cmp_4: int_eq(int_rshift(C1, x), C1)
+    check C1 == -128
+    => int_eq(x, 0)
+
+transopt_ashr_neg128_eqv_zero_cmp_5: int_eq(uint_rshift(C1, x), C1)
+    check C1 == -128
+    => int_eq(x, 0)
+
+transopt_ashr_neg128_ne_neg128_eqv_ne_zero_1: int_ne(int_rshift(y, x), y)
+    check y.known_eq_const(-128)
+    => int_ne(x, 0)
+
+transopt_ashr_neg128_ne_neg128_eqv_ne_zero_3: int_ne(uint_rshift(y, x), y)
+    check y.known_eq_const(-128)
+    => int_ne(x, 0)
+
+transopt_ashr_neg128_ne_neg128_eqv_ne_zero_4: int_ne(int_rshift(C1, x), C1)
+    check C1 == -128
+    => int_ne(x, 0)
+
+transopt_ashr_neg128_ne_neg128_eqv_ne_zero_5: int_ne(uint_rshift(C1, x), C1)
+    check C1 == -128
+    => int_ne(x, 0)
+
+transopt_ashr_never_minus31_eqv_false_3: int_eq(uint_rshift(C1, z), -31)
+    check C1 != -31
+    => 0
+
+transopt_ashr_shl_or1_eqv_ashr_or1_13: int_or(int_lshift(int_rshift(C1, y), 1), 1)
+    C = (C1 >> 3) | 1
+    check y.known_eq_const(4)
+    => C
+
+transopt_ashr_shl_or1_eqv_ashr_or1_19: int_or(int_lshift(uint_rshift(C1, y), 1), 1)
+    C = C1 >>u 3
+    check y.known_eq_const(4)
+    => int_or(C, 1)
+
+transopt_ashr_shl_or1_eqv_ashr_or1_23: int_or(int_lshift(uint_rshift(C1, y), 1), 1)
+    C = (C1 >>u 3) | 1
+    check y.known_eq_const(4)
+    => C
+
+transopt_ashr_shl_or1_eqv_ashr_or1_9: int_or(int_lshift(int_rshift(C1, y), 1), 1)
+    C = C1 >> 3
+    check y.known_eq_const(4)
+    => int_or(C, 1)
+
+transopt_bit_and_idem_right: int_and(int_and(x, y), y)
+    => int_and(x, y)
+
+transopt_bit_and_inverted_zero: int_and(int_and(x, int_invert(y)), y)
+    => 0
+
+transopt_bit_ior_zero_identity: int_or(x, 0)
+    => x
+
+transopt_bit_not_add_neg_one_to_neg: int_invert(int_add(x, -1))
+    => int_neg(x)
+
+transopt_bit_not_involution: int_invert(int_invert(x))
+    => x
+
+transopt_bit_not_negate_eq_sub_one: int_invert(int_neg(x))
+    => int_sub(x, 1)
+
+transopt_bit_not_sub_one_to_neg: int_invert(int_sub(x, 1))
+    => int_neg(x)
+
+transopt_bit_or_idem_right: int_or(int_or(x, y), y)
+    => int_or(x, y)
+
+transopt_bitand_ior_mask_elim_1: int_and(C1, int_or(y, C2))
+    check C1 & ~C2 == 0
+    => C1
+
+transopt_bitior_eqc_zero_1: int_eq(int_or(x, C1), C2)
+    check C1 & ~C2 != 0
+    => int_eq(0, 1)
+
+transopt_bitior_neqc_zero_1: int_ne(int_or(x, C1), C2)
+    check C1 & ~C2 != 0
+    => int_eq(1, 1)
+
+transopt_bitnot_sub_to_add: int_invert(int_sub(int_invert(x), y))
+    => int_add(x, y)
+
+transopt_bitop_distribute_1: int_and(int_or(x, C1), int_or(x, C2))
+    C = C1 & C2
+    => int_or(x, C)
+
+transopt_bitwise_and_complement_is_zero: int_and(int_invert(x), x)
+    => 0
+
+transopt_bitwise_complement_or_x_equiv: int_or(int_invert(x), x)
+    => -1
+
+transopt_bitwise_complement_xor_x_equiv: int_xor(int_invert(x), x)
+    => -1
+
+transopt_bitwise_demorgan_xor_or_plus: int_or(int_and(x, int_invert(y)), int_and(int_invert(x), y))
+    => int_xor(x, y)
+
+transopt_bitwise_demorgan_xor_plus: int_add(int_and(x, int_invert(y)), int_and(int_invert(x), y))
+    => int_xor(x, y)
+
+transopt_bitwise_demorgan_xor_xor_plus: int_xor(int_and(x, int_invert(y)), int_and(int_invert(x), y))
+    => int_xor(x, y)
+
+transopt_bitxor_eq_x: int_eq(int_xor(x, y), x)
+    => int_eq(y, 0)
+
+transopt_bitxor_eq_y: int_eq(int_xor(x, y), y)
+    => int_eq(x, 0)
+
+transopt_bitxor_eq_zero: int_eq(int_xor(x, y), 0)
+    => int_eq(x, y)
+
+transopt_bitxor_neq_zero: int_ne(int_xor(x, y), 0)
+    => int_ne(x, y)
+
+transopt_clear_lsb_using_xor_and_neg2: int_xor(x, int_and(int_xor(x, -2), 1))
+    => int_and(x, -2)
+
+transopt_cmp_ne_max_and_ult_elim_3: int_or(int_ne(x, z), uint_lt(x, y))
+    check z.known_eq_const(-1)
+    => int_ne(x, z)
+
+transopt_cmp_ne_max_and_ult_elim_5: int_or(int_ne(x, C1), uint_lt(x, y))
+    check C1 == -1
+    => int_ne(x, C1)
+
+transopt_cmp_op_inverted_and: int_and(c, int_invert(c))
+    => 0
+
+transopt_com_add_neg: int_invert(int_add(-1, x))
+    => int_neg(x)
+
+transopt_combine_bitwise_constants_and: int_and(int_and(x, C1), C2)
+    C = C1 & C2
+    => int_and(x, C)
+
+transopt_combine_bitwise_constants_or: int_or(int_or(x, C1), C2)
+    C = C1 | C2
+    => int_or(x, C)
+
+transopt_combine_bitwise_constants_xor: int_xor(int_xor(x, C1), C2)
+    C = C1 ^ C2
+    => int_xor(x, C)
+
+transopt_distribute_add_mul_sub_const_eqv_mul_2: int_sub(int_mul(int_add(x, C2), C1), q)
+    check q.known_eq_const(C2 * C1)
+    => int_mul(x, C1)
+
+transopt_distribute_add_mul_sub_const_eqv_mul_3: int_sub(int_mul(int_add(x, C3), C2), C1)
+    check C1 == C3 * C2
+    => int_mul(x, C2)
+
+transopt_distributivity_mul_add_1: int_add(int_mul(x, C1), int_mul(x, C2))
+    C = C1 + C2
+    => int_mul(x, C)
+
+transopt_eq_add_const_sub: int_eq(C1, int_add(C2, x))
+    C = C1 - C2
+    => int_eq(C, x)
+
+transopt_eq_and_ge_var: int_and(int_eq(x, y), int_ge(x, y))
+    => int_eq(x, y)
+
+transopt_eq_and_ge_var_1: int_and(int_eq(x, y), uint_ge(x, y))
+    => int_eq(x, y)
+
+transopt_eq_and_gt_var: int_and(int_eq(x, y), int_gt(x, y))
+    => int_eq(0, 1)
+
+transopt_eq_and_gt_var_1: int_and(int_eq(x, y), uint_gt(x, y))
+    => int_eq(0, 1)
+
+transopt_eq_and_le_var: int_and(int_eq(x, y), int_le(x, y))
+    => int_eq(x, y)
+
+transopt_eq_and_le_var_1: int_and(int_eq(x, y), uint_le(x, y))
+    => int_eq(x, y)
+
+transopt_eq_and_lt_var: int_and(int_eq(x, y), int_lt(x, y))
+    => int_eq(0, 1)
+
+transopt_eq_and_lt_var_1: int_and(int_eq(x, y), uint_lt(x, y))
+    => int_eq(0, 1)
+
+transopt_eq_and_ne_var: int_and(int_eq(x, y), int_ne(x, y))
+    => int_eq(0, 1)
+
+transopt_eq_bitnot_false: int_eq(x, int_invert(x))
+    => 0
+
+transopt_eq_impossible_by_nonzero_mask_1: int_eq(int_and(x, C2), int_or(y, C1))
+    check ~C2 & C1 != 0
+    => 0
+
+transopt_eq_ior_gt_cmp0: int_or(int_eq(x, y), int_gt(x, y))
+    => int_ge(x, y)
+
+transopt_eq_ior_gt_cmp0_3: int_or(int_eq(x, y), uint_gt(x, y))
+    => uint_ge(x, y)
+
+transopt_eq_ior_lt_cmp0: int_or(int_eq(x, y), int_lt(x, y))
+    => int_le(x, y)
+
+transopt_eq_ior_lt_cmp0_3: int_or(int_eq(x, y), uint_lt(x, y))
+    => uint_le(x, y)
+
+transopt_eq_ior_ne_val: int_or(int_eq(x, y), int_ne(x, y))
+    => int_eq(1, 1)
+
+transopt_eq_ne_minus_commute: int_eq(int_sub(z, x), int_sub(z, y))
+    => int_eq(x, y)
+
+transopt_eq_ne_minus_commute_ne: int_ne(int_sub(z, x), int_sub(z, y))
+    => int_ne(x, y)
+
+transopt_eq_ne_minus_plus_cancel_right_minus: int_sub(int_add(x, z), int_add(y, z))
+    => int_sub(x, y)
+
+transopt_eq_ne_minus_plus_cancel_right_minus_1: int_sub(int_add(C1, z), int_add(C2, z))
+    C = C1 - C2
+    => C
+
+transopt_eq_ne_minus_plus_cancel_right_ne: int_ne(int_add(x, z), int_add(y, z))
+    => int_ne(x, y)
+
+transopt_eq_negate_commutes: int_eq(int_neg(x), int_neg(y))
+    => int_eq(x, y)
+
+transopt_eq_or_or_eq_zero: int_or(int_eq(x, y), int_eq(int_or(x, y), 0))
+    => int_eq(x, y)
+
+transopt_eq_or_or_ne_zero_true: int_or(int_eq(x, y), int_ne(int_or(x, y), 0))
+    => 1
+
+transopt_eq_pointer_plus_eq: int_eq(int_add(x, y), int_add(x, z))
+    => int_eq(y, z)
+
+transopt_eq_pointer_plus_ne: int_ne(int_add(x, y), int_add(x, z))
+    => int_ne(y, z)
+
+transopt_eq_self_bool: int_eq(x, x)
+    => 1
+
+transopt_eq_sub_add_const_commute: int_eq(int_sub(x, C1), C2)
+    C = C2 + C1
+    => int_eq(x, C)
+
+transopt_eq_sub_x_x_odd_const_1: int_eq(x, int_sub(C1, x))
+    check C1 & 1 != 0
+    => 0
+
+transopt_eq_xor_true_to_neq: int_xor(int_eq(x, y), 1)
+    => int_ne(x, y)
+
+transopt_fneg_fabs_to_copysign_neg_one: int_xor(int_and(x, int_invert(y)), y)
+    => int_or(x, y)
+
+transopt_ge_xor_true_to_lt: int_xor(int_ge(x, y), 1)
+    => int_lt(x, y)
+
+transopt_ge_xor_true_to_lt_3: int_xor(uint_ge(x, y), 1)
+    => uint_lt(x, y)
+
+transopt_gt_xor_true_to_le: int_xor(int_gt(x, y), 1)
+    => int_le(x, y)
+
+transopt_gt_xor_true_to_le_3: int_xor(uint_gt(x, y), 1)
+    => uint_le(x, y)
+
+transopt_icmp_and_shl_signbit_eqv_false_1: int_eq(int_and(x, int_lshift(z, y)), 1)
+    check z.known_eq_const(-2147483648)
+    => 0
+
+transopt_icmp_and_shl_signbit_eqv_false_2: int_eq(int_and(x, int_lshift(C1, y)), 1)
+    check C1 == -2147483648
+    => 0
+
+transopt_icmp_eq_ne_xor_always_true: int_xor(int_eq(x, y), int_ne(y, x))
+    => 1
+
+transopt_icmp_slt_elim_ne_127_12: int_and(int_ne(x, C1), int_lt(x, y))
+    check y.known_le_const(C1)
+    => int_lt(x, y)
+
+transopt_icmp_slt_elim_ne_127_16: int_and(int_ne(x, C2), int_lt(x, C1))
+    check C1 <= C2
+    => int_lt(x, C1)
+
+transopt_icmp_slt_elim_ne_127_1: int_and(int_ne(x, z), int_lt(x, y))
+    check y.known_le(z)
+    => int_lt(x, y)
+
+transopt_icmp_slt_elim_ne_127_8: int_and(int_ne(x, z), int_lt(x, C1))
+    check z.known_ge_const(C1)
+    => int_lt(x, C1)
+
+transopt_icmp_ult_neg2147483648_or_eq_neg1_eqv_sgt_neg2_11: int_or(uint_lt(x, 0), int_eq(x, C1))
+    check C1 == -1
+    => uint_gt(x, -2)
+
+transopt_icmp_ult_neg2147483648_or_eq_neg1_eqv_sgt_neg2_7: int_or(uint_lt(x, 0), int_eq(x, y))
+    check y.known_eq_const(-1)
+    => uint_gt(x, -2)
+
+transopt_icmp_ult_ugt_xor_eqv_ne: int_xor(int_lt(x, y), int_gt(x, y))
+    => int_ne(x, y)
+
+transopt_icmp_ult_ugt_xor_eqv_ne_3: int_xor(uint_lt(x, y), uint_gt(x, y))
+    => int_ne(x, y)
+
+transopt_ior_andnot_xor_simp: int_or(int_and(x, int_invert(y)), int_xor(x, y))
+    => int_xor(x, y)
+
+transopt_le_xor_true_to_gt: int_xor(int_le(x, y), 1)
+    => int_gt(x, y)
+
+transopt_le_xor_true_to_gt_3: int_xor(uint_le(x, y), 1)
+    => uint_gt(x, y)
+
+transopt_lsh16_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh16_rsh_and_mask_2: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh32x64_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh32x64_rsh_and_mask_2: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh8_rsh_mask: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh8_rsh_mask_4: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh_of_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh_of_rsh_and_mask_4: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lsh_zero_is_zero: int_lshift(0, x)
+    => 0
+
+transopt_lshift_cmp_self_nonzero_1: int_eq(int_lshift(C1, y), y)
+    check C1 != 0
+    => 0
+
+transopt_lshift_cmp_self_nonzero_neq_1: int_ne(int_lshift(C1, y), y)
+    check C1 != 0
+    => 1
+
+transopt_lshr_const_chain_eqv_single: int_rshift(int_rshift(C1, x), 1)
+    C = C1 >> 1
+    => int_rshift(C, x)
+
+transopt_lshr_const_chain_eqv_single_13: uint_rshift(uint_rshift(C1, x), 1)
+    C = C1 >>u 1
+    => int_rshift(C, x)
+
+transopt_lshr_const_chain_eqv_single_15: uint_rshift(uint_rshift(C1, x), 1)
+    C = C1 >>u 1
+    => uint_rshift(C, x)
+
+transopt_lshr_const_cmp1_eqv_cmp2_1: int_eq(int_rshift(y, x), 1)
+    check y.known_eq_const(4)
+    => int_eq(x, 2)
+
+transopt_lshr_const_cmp1_eqv_cmp2_3: int_eq(uint_rshift(y, x), 1)
+    check y.known_eq_const(4)
+    => int_eq(x, 2)
+
+transopt_lshr_const_cmp1_eqv_cmp2_4: int_eq(int_rshift(C1, x), 1)
+    check C1 == 4
+    => int_eq(x, 2)
+
+transopt_lshr_const_cmp1_eqv_cmp2_5: int_eq(uint_rshift(C1, x), 1)
+    check C1 == 4
+    => int_eq(x, 2)
+
+transopt_lshr_const_eq_cmp_const: int_eq(int_rshift(80, x), 5)
+    => int_eq(x, 4)
+
+transopt_lshr_const_eq_cmp_const_1: int_eq(uint_rshift(80, x), 5)
+    => int_eq(x, 4)
+
+transopt_lshr_const_eqv_cmp: int_eq(int_rshift(4, x), 1)
+    => int_eq(x, 2)
+
+transopt_lshr_const_eqv_cmp_1: int_eq(uint_rshift(4, x), 1)
+    => int_eq(x, 2)
+
+transopt_lshr_const_xor_neg1_eqv_ashr_negconst: int_xor(int_rshift(42, x), -1)
+    => int_rshift(-43, x)
+
+transopt_lshr_const_xor_neg1_eqv_ashr_negconst_2: int_xor(uint_rshift(42, x), -1)
+    => int_rshift(-43, x)
+
+transopt_lshr_eq_self_eqv_zero_1: int_eq(uint_rshift(x, 1), x)
+    => int_eq(x, 0)
+
+transopt_lshr_shl_and_eqv_shl_and_11: int_and(int_lshift(int_rshift(C1, y), 4), z)
+    C = C1 << 3
+    check y.known_eq_const(1)
+    check z.known_eq_const(16)
+    => int_and(C, z)
+
+transopt_lshr_shl_and_eqv_shl_and_15: int_and(int_lshift(uint_rshift(C1, y), 4), z)
+    C = C1 << 3
+    check y.known_eq_const(1)
+    check z.known_eq_const(16)
+    => int_and(C, z)
+
+transopt_lshr_shl_and_eqv_shl_and_29: int_and(int_lshift(int_rshift(C1, y), 4), C2)
+    C = C1 << 3
+    check y.known_eq_const(1)
+    check C2 == 16
+    => int_and(C, C2)
+
+transopt_lshr_shl_and_eqv_shl_and_33: int_and(int_lshift(int_rshift(C1, y), 4), C2)
+    C = (C1 << 3) & C2
+    check y.known_eq_const(1)
+    check C2 == 16
+    => C
+
+transopt_lshr_shl_and_eqv_shl_and_35: int_and(int_lshift(uint_rshift(C1, y), 4), C2)
+    C = C1 << 3
+    check y.known_eq_const(1)
+    check C2 == 16
+    => int_and(C, C2)
+
+transopt_lshr_shl_and_eqv_shl_and_39: int_and(int_lshift(uint_rshift(C1, y), 4), C2)
+    C = (C1 << 3) & C2
+    check y.known_eq_const(1)
+    check C2 == 16
+    => C
+
+transopt_lshr_shl_eqv_and_shl_minus1: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lshr_shl_eqv_and_shl_minus1_1: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(x, C)
+
+transopt_lt_xor_true_to_ge: int_xor(int_lt(x, y), 1)
+    => int_ge(x, y)
+
+transopt_lt_xor_true_to_ge_3: int_xor(uint_lt(x, y), 1)
+    => uint_ge(x, y)
+
+transopt_masked_ne_impossible_eq_true_1: int_ne(int_and(x, C1), C2)
+    check C2 & ~C1 != 0
+    => int_eq(0, 0)
+
+transopt_minus_addr_pointer_plus: int_sub(C1, int_add(C2, z))
+    C = C1 - C2
+    => int_sub(C, z)
+
+transopt_minus_pointer_plus_addr: int_sub(int_add(C1, z), C2)
+    C = C1 - C2
+    => int_add(C, z)
+
+transopt_minus_zero_identity: int_sub(x, 0)
+    => x
+
+transopt_mul7_add_eqv_shl3: int_add(int_mul(x, 7), x)
+    => int_lshift(x, 3)
+
+transopt_mul_add_eqv_mul_const: int_add(int_mul(x, C1), x)
+    C = C1 + 1
+    => int_mul(x, C)
+
+transopt_mul_add_linear_eqv_neg_mul_1: int_add(int_mul(x, 2), int_mul(x, C1))
+    C = C1 + 2
+    => int_mul(x, C)
+
+transopt_mul_const_chain_eqv_mul_product: int_mul(int_mul(x, C1), C2)
+    C = C1 * C2
+    => int_mul(x, C)
+
+transopt_mul_eight_twice_eqv_shl_six: int_mul(int_mul(x, 8), 8)
+    => int_lshift(x, 6)
+
+transopt_mul_neg1_is_neg: int_mul(-1, x)
+    => int_neg(x)
+
+transopt_mul_neg_one_real_1: int_mul(x, y)
+    check y.known_eq_const(-1)
+    => int_neg(x)
+
+transopt_mul_neg_one_real_2: int_mul(x, C1)
+    check C1 == -1
+    => int_neg(x)
+
+transopt_mul_one_elim: int_mul(x, 1)
+    => x
+
+transopt_mul_one_id: int_mul(1, x)
+    => x
+
+transopt_mul_plus_eqv_shl_1: int_add(int_mul(y, x), x)
+    check y.known_eq_const(7)
+    => int_lshift(x, 3)
+
+transopt_mul_plus_eqv_shl_3: int_add(int_mul(y, C1), C1)
+    C = C1 << 3
+    check y.known_eq_const(7)
+    => C
+
+transopt_mul_plus_eqv_shl_4: int_add(int_mul(C1, x), x)
+    check C1 == 7
+    => int_lshift(x, 3)
+
+transopt_mul_pow2_eqv_shl: int_mul(x, int_lshift(1, y))
+    => int_lshift(x, y)
+
+transopt_mul_reassociate_const: int_mul(int_mul(C1, z), C2)
+    C = C1 * C2
+    => int_mul(C, z)
+
+transopt_mul_sub_distribute_right_1: int_sub(int_mul(x, C1), int_mul(x, C2))
+    C = C1 - C2
+    => int_mul(x, C)
+
+transopt_mul_sub_eqv_identity: int_sub(int_mul(x, y), int_mul(x, int_sub(y, 1)))
+    => x
+
+transopt_mul_sub_eqv_mul_predec: int_sub(int_mul(x, C1), x)
+    C = C1 - 1
+    => int_mul(x, C)
+
+transopt_mul_sub_mul_eqv_id_3: int_sub(int_mul(y, x), int_mul(z, x))
+    check y.known_eq_const(3)
+    check z.known_eq_const(2)
+    => x
+
+transopt_mul_sub_mul_eqv_id_5: int_sub(int_mul(C1, x), int_mul(z, x))
+    check C1 == 3
+    check z.known_eq_const(2)
+    => x
+
+transopt_mul_sub_mul_eqv_id_7: int_sub(int_mul(y, x), int_mul(C1, x))
+    check y.known_eq_const(3)
+    check C1 == 2
+    => x
+
+transopt_mul_sub_mul_eqv_id_8: int_sub(int_mul(C1, x), int_mul(C2, x))
+    check C1 == 3
+    check C2 == 2
+    => x
+
+transopt_mul_zero_1: int_mul(x, y)
+    check y.known_eq_const(0)
+    => y
+
+transopt_mul_zero_2: int_mul(x, C1)
+    check C1 == 0
+    => C1
+
+transopt_mul_zero_left: int_mul(0, x)
+    => 0
+
+transopt_mul_zero_right: int_mul(x, 0)
+    => 0
+
+transopt_ne_add_cancel_left: int_ne(int_add(x, y), x)
+    => int_ne(y, 0)
+
+transopt_ne_add_sub_const_commute: int_ne(int_add(x, C1), C2)
+    C = C2 - C1
+    => int_ne(x, C)
+
+transopt_ne_and_ge_const_1: int_and(int_ne(x, y), int_ge(y, z))
+    check z.known_gt(y)
+    => int_eq(0, 1)
+
+transopt_ne_and_ge_const_4: int_and(int_ne(x, C1), int_ge(C1, z))
+    check z.known_gt_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_ge_const_6: int_and(int_ne(x, y), int_ge(y, C1))
+    check y.known_lt_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_ge_var: int_and(int_ne(x, y), int_ge(x, y))
+    => int_gt(x, y)
+
+transopt_ne_and_ge_var_3: int_and(int_ne(x, y), uint_ge(x, y))
+    => uint_gt(x, y)
+
+transopt_ne_and_gt_const_1: int_and(int_ne(x, y), int_gt(y, z))
+    check y.known_le(z)
+    => int_eq(0, 1)
+
+transopt_ne_and_gt_const_4: int_and(int_ne(x, C1), int_gt(C1, z))
+    check z.known_ge_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_gt_const_6: int_and(int_ne(x, y), int_gt(y, C1))
+    check y.known_le_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_le_const_1: int_and(int_ne(x, y), int_le(y, z))
+    check y.known_gt(z)
+    => int_eq(0, 1)
+
+transopt_ne_and_le_const_4: int_and(int_ne(x, C1), int_le(C1, z))
+    check z.known_lt_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_le_const_6: int_and(int_ne(x, y), int_le(y, C1))
+    check y.known_gt_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_le_var: int_and(int_ne(x, y), int_le(x, y))
+    => int_lt(x, y)
+
+transopt_ne_and_le_var_3: int_and(int_ne(x, y), uint_le(x, y))
+    => uint_lt(x, y)
+
+transopt_ne_and_lt_const_1: int_and(int_ne(x, y), int_lt(y, z))
+    check z.known_le(y)
+    => int_eq(0, 1)
+
+transopt_ne_and_lt_const_4: int_and(int_ne(x, C1), int_lt(C1, z))
+    check z.known_le_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_lt_const_6: int_and(int_ne(x, y), int_lt(y, C1))
+    check y.known_ge_const(C1)
+    => int_eq(0, 1)
+
+transopt_ne_and_or_eq_zero_false: int_and(int_ne(x, y), int_eq(int_or(x, y), 0))
+    => 0
+
+transopt_ne_and_or_ne_zero: int_and(int_ne(x, y), int_ne(int_or(x, y), 0))
+    => int_ne(x, y)
+
+transopt_ne_and_pred_var: int_and(int_ne(x, y), int_eq(x, y))
+    => int_eq(0, 1)
+
+transopt_ne_bitnot_true: int_ne(x, int_invert(x))
+    => 1
+
+transopt_ne_impossible_by_nonzero_mask_1: int_ne(int_and(x, C2), int_or(y, C1))
+    check ~C2 & C1 != 0
+    => 1
+
+transopt_ne_ior_eq_val: int_or(int_ne(x, y), int_eq(x, y))
+    => int_eq(1, 1)
+
+transopt_ne_minus1_ugt_x_eqv_ne_minus1_1: int_or(int_ne(x, -1), uint_gt(y, x))
+    => int_ne(x, -1)
+
+transopt_ne_minus_cmp_unsigned: int_ne(int_sub(C1, x), C2)
+    C = C1 - C2
+    => int_ne(x, C)
+
+transopt_ne_negate_commutes: int_ne(int_neg(x), int_neg(y))
+    => int_ne(x, y)
+
+transopt_ne_self_bool: int_ne(x, x)
+    => 0
+
+transopt_ne_sub_add_const_commute: int_ne(int_sub(x, C1), C2)
+    C = C2 + C1
+    => int_ne(x, C)
+
+transopt_ne_sub_x_x_odd_const_1: int_ne(x, int_sub(C1, x))
+    check C1 & 1 != 0
+    => 1
+
+transopt_neg_add_neg_eqv_sub: int_invert(int_add(int_invert(x), y))
+    => int_sub(x, y)
+
+transopt_neg_and_one_eq_and_one: int_and(int_neg(x), 1)
+    => int_and(x, 1)
+
+transopt_neg_com_to_add: int_neg(int_invert(x))
+    => int_add(1, x)
+
+transopt_neg_mul_eqv_sub_zero: int_mul(x, -1)
+    => int_sub(0, x)
+
+transopt_neg_mul_neg_cancel: int_neg(int_mul(x, int_neg(y)))
+    => int_mul(x, y)
+
+transopt_neg_neg_id: int_neg(int_neg(x))
+    => x
+
+transopt_neg_neg_sub: int_neg(int_sub(x, y))
+    => int_sub(y, x)
+
+transopt_neg_xor_minus1_eqv_add_neg: int_xor(int_sub(C1, x), -1)
+    C = -1 - C1
+    => int_add(x, C)
+
+transopt_negate_bitnot_to_add1: int_neg(int_invert(x))
+    => int_add(x, 1)
+
+transopt_negate_mul_negate: int_mul(int_neg(x), int_neg(y))
+    => int_mul(x, y)
+
+transopt_neq_const_add_const_sub: int_ne(C1, int_add(C2, z))
+    C = C1 - C2
+    => int_ne(C, z)
+
+transopt_neq_xor_true_to_eq: int_xor(int_ne(x, y), 1)
+    => int_eq(x, y)
+
+transopt_not_add_one_eqv_sub: int_add(int_add(int_invert(x), y), 1)
+    => int_sub(y, x)
+
+transopt_not_not_arith_shift: int_invert(int_rshift(int_invert(x), y))
+    => int_rshift(x, y)
+
+transopt_or1_eq_cmpult2_1: int_eq(int_or(x, 1), 1)
+    => uint_lt(x, 2)
+
+transopt_or_and_absorb: int_or(int_and(x, y), x)
+    => x
+
+transopt_or_and_add_eqv_add: int_add(int_or(x, y), int_and(x, y))
+    => int_add(x, y)
+
+transopt_or_and_inverted_absorb: int_or(int_and(int_invert(x), y), x)
+    => int_or(x, y)
+
+transopt_or_and_mask_commute_1: int_and(int_or(C1, z), int_or(C2, z))
+    C = C1 & C2
+    => int_or(C, z)
+
+transopt_or_and_mask_commute_1: int_or(int_and(C1, z), int_and(C2, z))
+    C = C1 | C2
+    => int_and(C, z)
+
+transopt_or_and_mask_disjoint_eqv_and_2: int_and(int_or(x, C1), C2)
+    check C1 & C2 == 0
+    => int_and(x, C2)
+
+transopt_or_and_neg2_disjoint_eqv_or_one_1: int_or(int_and(x, -2), y)
+    check y.known_eq_const(1)
+    => int_or(x, y)
+
+transopt_or_and_neg2_disjoint_eqv_or_one_2: int_or(int_and(x, -2), C1)
+    check C1 == 1
+    => int_or(x, C1)
+
+transopt_or_and_not_xor_simplify: int_and(int_or(x, y), int_invert(int_xor(x, y)))
+    => int_and(x, y)
+
+transopt_or_and_notxor_to_and_1: int_and(int_or(C1, y), int_xor(y, z))
+    check z.known_eq_const(~C1)
+    => int_and(C1, y)
+
+transopt_or_and_notxor_to_and_4: int_and(int_or(C1, y), int_xor(y, C2))
+    check ~C1 == C2
+    => int_and(C1, y)
+
+transopt_or_and_or_absorb: int_or(int_and(x, y), int_or(x, z))
+    => int_or(x, z)
+
+transopt_or_and_or_eqv_and_or_1: int_or(int_and(C1, int_or(y, C2)), y)
+    C = C1 & C2
+    => int_or(C, y)
+
+transopt_or_and_redundant_eqv_rhs: int_and(int_or(y, x), y)
+    => y
+
+transopt_or_and_sub_eqv_xor: int_sub(int_or(x, y), int_and(x, y))
+    => int_xor(x, y)
+
+transopt_or_and_substitute_ior_1: int_or(int_and(int_or(x, C1), C2), x)
+    C = C2 & C1
+    => int_or(C, x)
+
+transopt_or_and_substitute_xor_1: int_or(int_and(int_xor(x, C1), C2), x)
+    C = C2 & C1
+    => int_or(C, x)
+
+transopt_or_andnot_ornot_simplify: int_or(int_and(int_invert(x), y), int_invert(int_or(x, y)))
+    => int_invert(x)
+
+transopt_or_andnot_to_xor: int_and(int_or(x, y), int_invert(int_and(x, y)))
+    => int_xor(x, y)
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_13: int_rshift(int_or(C2, y), C1)
+    C = (C2 >>u C1) | (-1 >> C1)
+    check y.known_eq_const(-1 << C1)
+    => C
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_1: int_rshift(int_or(C2, y), C1)
+    C = C2 >> C1
+    C_compute1 = -1 >> C1
+    check y.known_eq_const(-1 << C1)
+    => int_or(C, C_compute1)
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_23: uint_rshift(int_or(C2, y), C1)
+    C = C2 >>u C1
+    C_compute1 = -1 >>u C1
+    check y.known_eq_const(-1 << C1)
+    => int_or(C, C_compute1)
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_31: uint_rshift(int_or(C2, y), C1)
+    C = (C2 >>u C1) | (-1 >>u C1)
+    check y.known_eq_const(-1 << C1)
+    => C
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_5: int_rshift(int_or(C2, y), C1)
+    C = C2 >>u C1
+    C_compute1 = -1 >> C1
+    check y.known_eq_const(-1 << C1)
+    => int_or(C, C_compute1)
+
+transopt_or_ashr_negmask_eqv_lshr_or_negmask_9: int_rshift(int_or(C2, y), C1)
+    C = (C2 >> C1) | (-1 >> C1)
+    check y.known_eq_const(-1 << C1)
+    => C
+
+transopt_or_const_commute: int_or(int_or(C1, z), C2)
+    C = C1 | C2
+    => int_or(C, z)
+
+transopt_or_fullmask_simplify: int_or(-1, x)
+    => -1
+
+transopt_or_ge_ge_ge_ge_16: int_or(int_ge(x, C1), int_ge(x, z))
+    check z.known_le_const(C1)
+    => int_ge(x, z)
+
+transopt_or_ge_ge_ge_ge_1: int_or(int_ge(x, y), int_ge(x, z))
+    check z.known_le(y)
+    => int_ge(x, z)
+
+transopt_or_ge_ge_ge_ge_24: int_or(int_ge(x, y), int_ge(x, C1))
+    check y.known_ge_const(C1)
+    => int_ge(x, C1)
+
+transopt_or_ge_ge_ge_ge_32: int_or(int_ge(x, C1), int_ge(x, C2))
+    check C1 >= C2
+    => int_ge(x, C2)
+
+transopt_or_ge_ge_ge_ge_sym_16: int_or(int_ge(x, C1), int_ge(x, z))
+    check z.known_ge_const(C1)
+    => int_ge(x, C1)
+
+transopt_or_ge_ge_ge_ge_sym_1: int_or(int_ge(x, y), int_ge(x, z))
+    check y.known_le(z)
+    => int_ge(x, y)
+
+transopt_or_ge_ge_ge_ge_sym_24: int_or(int_ge(x, y), int_ge(x, C1))
+    check y.known_le_const(C1)
+    => int_ge(x, y)
+
+transopt_or_ge_ge_ge_ge_sym_32: int_or(int_ge(x, C1), int_ge(x, C2))
+    check C2 >= C1
+    => int_ge(x, C1)
+
+transopt_or_ge_ge_gt_ge_16: int_or(int_ge(x, C1), int_gt(x, z))
+    check z.known_lt_const(C1)
+    => int_gt(x, z)
+
+transopt_or_ge_ge_gt_ge_1: int_or(int_ge(x, y), int_gt(x, z))
+    check y.known_gt(z)
+    => int_gt(x, z)
+
+transopt_or_ge_ge_gt_ge_24: int_or(int_ge(x, y), int_gt(x, C1))
+    check y.known_gt_const(C1)
+    => int_gt(x, C1)
+
+transopt_or_ge_ge_gt_ge_32: int_or(int_ge(x, C1), int_gt(x, C2))
+    check C1 > C2
+    => int_gt(x, C2)
+
+transopt_or_ge_ge_gt_ge_sym_16: int_or(int_ge(x, C1), int_gt(x, z))
+    check z.known_gt_const(C1)
+    => int_ge(x, C1)
+
+transopt_or_ge_ge_gt_ge_sym_1: int_or(int_ge(x, y), int_gt(x, z))
+    check z.known_gt(y)
+    => int_ge(x, y)
+
+transopt_or_ge_ge_gt_ge_sym_24: int_or(int_ge(x, y), int_gt(x, C1))
+    check y.known_lt_const(C1)
+    => int_ge(x, y)
+
+transopt_or_ge_ge_gt_ge_sym_32: int_or(int_ge(x, C1), int_gt(x, C2))
+    check C2 > C1
+    => int_ge(x, C1)
+
+transopt_or_ge_gt_same: int_or(int_ge(x, y), int_gt(x, y))
+    => int_ge(x, y)
+
+transopt_or_ge_gt_same_7: int_or(uint_ge(x, y), uint_gt(x, y))
+    => uint_ge(x, y)
+
+transopt_or_gt_ge_ge_ge_16: int_or(int_gt(x, C1), int_ge(x, z))
+    check z.known_lt_const(C1)
+    => int_ge(x, z)
+
+transopt_or_gt_ge_ge_ge_1: int_or(int_gt(x, y), int_ge(x, z))
+    check y.known_gt(z)
+    => int_ge(x, z)
+
+transopt_or_gt_ge_ge_ge_24: int_or(int_gt(x, y), int_ge(x, C1))
+    check y.known_gt_const(C1)
+    => int_ge(x, C1)
+
+transopt_or_gt_ge_ge_ge_32: int_or(int_gt(x, C1), int_ge(x, C2))
+    check C1 > C2
+    => int_ge(x, C2)
+
+transopt_or_gt_ge_ge_ge_sym_16: int_or(int_gt(x, C1), int_ge(x, z))
+    check z.known_gt_const(C1)
+    => int_gt(x, C1)
+
+transopt_or_gt_ge_ge_ge_sym_1: int_or(int_gt(x, y), int_ge(x, z))
+    check z.known_gt(y)
+    => int_gt(x, y)
+
+transopt_or_gt_ge_ge_ge_sym_24: int_or(int_gt(x, y), int_ge(x, C1))
+    check y.known_lt_const(C1)
+    => int_gt(x, y)
+
+transopt_or_gt_ge_ge_ge_sym_32: int_or(int_gt(x, C1), int_ge(x, C2))
+    check C2 > C1
+    => int_gt(x, C1)
+
+transopt_or_gt_ge_gt_ge_16: int_or(int_gt(x, C1), int_gt(x, z))
+    check z.known_lt_const(C1)
+    => int_gt(x, z)
+
+transopt_or_gt_ge_gt_ge_1: int_or(int_gt(x, y), int_gt(x, z))
+    check y.known_gt(z)
+    => int_gt(x, z)
+
+transopt_or_gt_ge_gt_ge_24: int_or(int_gt(x, y), int_gt(x, C1))
+    check y.known_gt_const(C1)
+    => int_gt(x, C1)
+
+transopt_or_gt_ge_gt_ge_32: int_or(int_gt(x, C1), int_gt(x, C2))
+    check C1 > C2
+    => int_gt(x, C2)
+
+transopt_or_gt_ge_gt_ge_sym_16: int_or(int_gt(x, C1), int_gt(x, z))
+    check z.known_gt_const(C1)
+    => int_gt(x, C1)
+
+transopt_or_gt_ge_gt_ge_sym_1: int_or(int_gt(x, y), int_gt(x, z))
+    check z.known_gt(y)
+    => int_gt(x, y)
+
+transopt_or_gt_ge_gt_ge_sym_24: int_or(int_gt(x, y), int_gt(x, C1))
+    check y.known_lt_const(C1)
+    => int_gt(x, y)
+
+transopt_or_gt_ge_gt_ge_sym_32: int_or(int_gt(x, C1), int_gt(x, C2))
+    check C2 > C1
+    => int_gt(x, C1)
+
+transopt_or_gt_ge_same: int_or(int_gt(x, y), int_ge(x, y))
+    => int_ge(x, y)
+
+transopt_or_gt_ge_same_7: int_or(uint_gt(x, y), uint_ge(x, y))
+    => uint_ge(x, y)
+
+transopt_or_le_le_le_le_16: int_or(int_le(x, C1), int_le(x, z))
+    check z.known_ge_const(C1)
+    => int_le(x, z)
+
+transopt_or_le_le_le_le_1: int_or(int_le(x, y), int_le(x, z))
+    check y.known_le(z)
+    => int_le(x, z)
+
+transopt_or_le_le_le_le_24: int_or(int_le(x, y), int_le(x, C1))
+    check y.known_le_const(C1)
+    => int_le(x, C1)
+
+transopt_or_le_le_le_le_32: int_or(int_le(x, C1), int_le(x, C2))
+    check C1 <= C2
+    => int_le(x, C2)
+
+transopt_or_le_le_le_le_sym_16: int_or(int_le(x, C1), int_le(x, z))
+    check z.known_le_const(C1)
+    => int_le(x, C1)
+
+transopt_or_le_le_le_le_sym_1: int_or(int_le(x, y), int_le(x, z))
+    check z.known_le(y)
+    => int_le(x, y)
+
+transopt_or_le_le_le_le_sym_24: int_or(int_le(x, y), int_le(x, C1))
+    check y.known_ge_const(C1)
+    => int_le(x, y)
+
+transopt_or_le_le_le_le_sym_32: int_or(int_le(x, C1), int_le(x, C2))
+    check C2 <= C1
+    => int_le(x, C1)
+
+transopt_or_le_le_lt_le_16: int_or(int_le(x, C1), int_lt(x, z))
+    check z.known_gt_const(C1)
+    => int_lt(x, z)
+
+transopt_or_le_le_lt_le_1: int_or(int_le(x, y), int_lt(x, z))
+    check z.known_gt(y)
+    => int_lt(x, z)
+
+transopt_or_le_le_lt_le_24: int_or(int_le(x, y), int_lt(x, C1))
+    check y.known_lt_const(C1)
+    => int_lt(x, C1)
+
+transopt_or_le_le_lt_le_32: int_or(int_le(x, C1), int_lt(x, C2))
+    check C1 < C2
+    => int_lt(x, C2)
+
+transopt_or_le_le_lt_le_sym_16: int_or(int_le(x, C1), int_lt(x, z))
+    check z.known_lt_const(C1)
+    => int_le(x, C1)
+
+transopt_or_le_le_lt_le_sym_1: int_or(int_le(x, y), int_lt(x, z))
+    check y.known_gt(z)
+    => int_le(x, y)
+
+transopt_or_le_le_lt_le_sym_24: int_or(int_le(x, y), int_lt(x, C1))
+    check y.known_gt_const(C1)
+    => int_le(x, y)
+
+transopt_or_le_le_lt_le_sym_32: int_or(int_le(x, C1), int_lt(x, C2))
+    check C2 < C1
+    => int_le(x, C1)
+
+transopt_or_le_lt_same: int_or(int_le(x, y), int_lt(x, y))
+    => int_le(x, y)
+
+transopt_or_le_lt_same_7: int_or(uint_le(x, y), uint_lt(x, y))
+    => uint_le(x, y)
+
+transopt_or_low_ones_ne_eqv_ugt_3: int_ne(int_or(x, C1), C1)
+    check C1 & C1 + 1 == 0
+    => uint_gt(x, C1)
+
+transopt_or_lshr_eqv_lshr_or_15: int_or(uint_rshift(C1, z), uint_rshift(C2, z))
+    C = C1 | C2
+    => uint_rshift(C, z)
+
+transopt_or_lshr_eqv_lshr_or_8: int_or(int_rshift(C1, z), int_rshift(C2, z))
+    C = C1 | C2
+    => int_rshift(C, z)
+
+transopt_or_lt_le_le_le_16: int_or(int_lt(x, C1), int_le(x, z))
+    check z.known_gt_const(C1)
+    => int_le(x, z)
+
+transopt_or_lt_le_le_le_1: int_or(int_lt(x, y), int_le(x, z))
+    check z.known_gt(y)
+    => int_le(x, z)
+
+transopt_or_lt_le_le_le_24: int_or(int_lt(x, y), int_le(x, C1))
+    check y.known_lt_const(C1)
+    => int_le(x, C1)
+
+transopt_or_lt_le_le_le_32: int_or(int_lt(x, C1), int_le(x, C2))
+    check C1 < C2
+    => int_le(x, C2)
+
+transopt_or_lt_le_le_le_sym_16: int_or(int_lt(x, C1), int_le(x, z))
+    check z.known_lt_const(C1)
+    => int_lt(x, C1)
+
+transopt_or_lt_le_le_le_sym_1: int_or(int_lt(x, y), int_le(x, z))
+    check y.known_gt(z)
+    => int_lt(x, y)
+
+transopt_or_lt_le_le_le_sym_24: int_or(int_lt(x, y), int_le(x, C1))
+    check y.known_gt_const(C1)
+    => int_lt(x, y)
+
+transopt_or_lt_le_le_le_sym_32: int_or(int_lt(x, C1), int_le(x, C2))
+    check C2 < C1
+    => int_lt(x, C1)
+
+transopt_or_lt_le_lt_le_16: int_or(int_lt(x, C1), int_lt(x, z))
+    check z.known_gt_const(C1)
+    => int_lt(x, z)
+
+transopt_or_lt_le_lt_le_1: int_or(int_lt(x, y), int_lt(x, z))
+    check z.known_gt(y)
+    => int_lt(x, z)
+
+transopt_or_lt_le_lt_le_24: int_or(int_lt(x, y), int_lt(x, C1))
+    check y.known_lt_const(C1)
+    => int_lt(x, C1)
+
+transopt_or_lt_le_lt_le_32: int_or(int_lt(x, C1), int_lt(x, C2))
+    check C1 < C2
+    => int_lt(x, C2)
+
+transopt_or_lt_le_lt_le_sym_16: int_or(int_lt(x, C1), int_lt(x, z))
+    check z.known_lt_const(C1)
+    => int_lt(x, C1)
+
+transopt_or_lt_le_lt_le_sym_1: int_or(int_lt(x, y), int_lt(x, z))
+    check y.known_gt(z)
+    => int_lt(x, y)
+
+transopt_or_lt_le_lt_le_sym_24: int_or(int_lt(x, y), int_lt(x, C1))
+    check y.known_gt_const(C1)
+    => int_lt(x, y)
+
+transopt_or_lt_le_lt_le_sym_32: int_or(int_lt(x, C1), int_lt(x, C2))
+    check C2 < C1
+    => int_lt(x, C1)
+
+transopt_or_lt_le_same: int_or(int_lt(x, y), int_le(x, y))
+    => int_le(x, y)
+
+transopt_or_lt_le_same_7: int_or(uint_lt(x, y), uint_le(x, y))
+    => uint_le(x, y)
+
+transopt_or_minus_xor_eqv_and: int_sub(int_or(x, y), int_xor(y, x))
+    => int_and(y, x)
+
+transopt_or_not_and_allones: int_or(x, int_invert(int_and(y, x)))
+    => -1
+
+transopt_or_not_and_eqv_and: int_and(int_or(int_xor(y, -1), x), y)
+    => int_and(x, y)
+
+transopt_or_not_eqv_minus_one: int_or(x, int_invert(x))
+    => -1
+
+transopt_or_one_eq_two_eqv_false_3: int_eq(int_or(x, z), y)
+    check z.known_eq_const(1)
+    check y.known_eq_const(2)
+    => 0
+
+transopt_or_one_eq_two_eqv_false_5: int_eq(int_or(x, z), C1)
+    check z.known_eq_const(1)
+    check C1 == 2
+    => 0
+
+transopt_or_one_eq_two_eqv_false_7: int_eq(int_or(x, C1), y)
+    check C1 == 1
+    check y.known_eq_const(2)
+    => 0
+
+transopt_or_one_eq_two_eqv_false_8: int_eq(int_or(x, C2), C1)
+    check C2 == 1
+    check C1 == 2
+    => 0
+
+transopt_or_or_andxor: int_or(int_or(x, y), int_xor(x, y))
+    => int_or(x, y)
+
+transopt_or_redundant_idempotent: int_or(y, int_or(x, y))
+    => int_or(x, y)
+
+transopt_or_shl_and_one_eqv_and_one: int_and(int_or(x, int_lshift(y, 1)), 1)
+    => int_and(x, 1)
+
+transopt_or_shl_and_one_eqv_and_one_1: int_and(int_or(C1, int_lshift(y, 1)), 1)
+    C = C1 & 1
+    => C
+
+transopt_or_shl_distribute_1: int_or(int_lshift(C1, z), int_lshift(C2, z))
+    C = C1 | C2
+    => int_lshift(C, z)
+
+transopt_or_sub_and_eqv_xor: int_sub(int_or(y, x), int_and(x, y))
+    => int_xor(x, y)
+
+transopt_or_sub_xor_eqv_and: int_sub(int_or(x, y), int_xor(x, y))
+    => int_and(x, y)
+
+transopt_or_ule_eq_all_ones_redundant_3: int_or(uint_le(y, x), int_eq(x, -1))
+    => uint_le(y, x)
+
+transopt_or_with_one_eqv_one: int_or(int_and(x, 1), 1)
+    => 1
+
+transopt_or_xor_neg1_eqv_or_not_1: int_or(y, int_xor(C1, int_xor(y, -1)))
+    C = C1 ^ -1
+    => int_or(y, C)
+
+transopt_or_xor_or_not_simplify: int_xor(int_or(x, y), int_or(x, int_invert(y)))
+    => int_invert(x)
+
+transopt_or_xor_or_simplify: int_or(int_xor(x, y), x)
+    => int_or(x, y)
+
+transopt_or_xor_x_eqv_or: int_or(int_xor(x, y), x)
+    => int_or(y, x)
+
+transopt_or_xor_xor_eqv_and: int_xor(int_or(y, x), int_xor(y, x))
+    => int_and(x, y)
+
+transopt_or_zero_identity: int_or(0, x)
+    => x
+
+transopt_plus_zero_identity: int_add(x, 0)
+    => x
+
+transopt_pointer_diff_minus: int_sub(int_sub(x, z), int_sub(y, z))
+    => int_sub(x, y)
+
+transopt_pointer_diff_minus_1: int_sub(int_sub(C1, z), int_sub(C2, z))
+    C = C1 - C2
+    => C
+
+transopt_pointer_diff_plus_lhs_1: int_sub(int_add(C1, y), z)
+    check z.known_eq_const(C1)
+    => y
+
+transopt_pointer_diff_plus_lhs_2: int_sub(int_add(x, y), C1)
+    check x.known_eq_const(C1)
+    => y
+
+transopt_pointer_diff_plus_lhs_3: int_sub(int_add(C1, y), C2)
+    check C1 == C2
+    => y
+
+transopt_pointer_diff_plus_plus_args: int_sub(int_add(x, y), int_add(x, z))
+    => int_sub(y, z)
+
+transopt_pointer_diff_plus_plus_args_1: int_sub(int_add(x, C1), int_add(x, C2))
+    C = C1 - C2
+    => C
+
+transopt_pointer_diff_rhs_plus_1: int_sub(z, int_add(C1, y))
+    check z.known_eq_const(C1)
+    => int_sub(0, y)
+
+transopt_pointer_diff_rhs_plus_4: int_sub(C1, int_add(x, y))
+    check x.known_eq_const(C1)
+    => int_sub(0, y)
+
+transopt_pointer_diff_rhs_plus_5: int_sub(C2, int_add(C1, y))
+    check C2 == C1
+    => int_sub(0, y)
+
+transopt_pointer_diff_rhs_plus_6: int_sub(C2, int_add(x, C1))
+    C = 0 - C1
+    check x.known_eq_const(C2)
+    => C
+
+transopt_pointer_plus_pointer_diff_cancel: int_add(x, int_sub(y, x))
+    => y
+
+transopt_pointer_plus_zero: int_add(0, x)
+    => x
+
+transopt_reassoc_add_sub_comm_const: int_add(int_sub(z, C1), C2)
+    C = C2 - C1
+    => int_add(C, z)
+
+transopt_redundant_or_bool_eqv: int_or(int_or(c, d), c)
+    => int_or(c, d)
+
+transopt_rsh_by_zero: int_rshift(x, 0)
+    => x
+
+transopt_rsh_by_zero_1: uint_rshift(x, 0)
+    => x
+
+transopt_rsh_const_zero: int_rshift(0, x)
+    => 0
+
+transopt_rsh_const_zero_1: uint_rshift(0, x)
+    => 0
+
+transopt_rshift_all_ones_signed: int_rshift(-1, x)
+    => -1
+
+transopt_rshift_x_x_is_zero: int_rshift(x, x)
+    => 0
+
+transopt_rshift_x_x_is_zero_1: uint_rshift(x, x)
+    => 0
+
+transopt_rshu_rshu_const63: int_rshift(int_rshift(x, y), 63)
+    => int_rshift(x, 63)
+
+transopt_rshu_rshu_const63_13: uint_rshift(int_rshift(C1, y), 63)
+    C = C1 >>u 63
+    => C
+
+transopt_rshu_rshu_const63_5: uint_rshift(int_rshift(x, y), 63)
+    => uint_rshift(x, 63)
+
+transopt_rshu_rshu_const63_8: int_rshift(int_rshift(C1, y), 63)
+    C = C1 >> 63
+    => C
+
+transopt_sge_or_eq_eqv_sge_11: int_or(uint_ge(x, y), int_eq(x, C1))
+    check C1 == -1 >> 1
+    => uint_ge(x, y)
+
+transopt_sge_or_eq_eqv_sge_7: int_or(uint_ge(x, y), int_eq(x, z))
+    check z.known_eq_const(-1 >> 1)
+    => uint_ge(x, y)
+
+transopt_sgt_minus1_and_eq1_elim: int_and(int_gt(x, -1), int_eq(x, 1))
+    => int_eq(x, 1)
+
+transopt_shl1_eq_self_is_zero: int_eq(int_lshift(x, 1), x)
+    => int_eq(x, 0)
+
+transopt_shl1_mul_eqv_shl: int_mul(int_lshift(1, y), x)
+    => int_lshift(x, y)
+
+transopt_shl_and_lshr_commute_7: uint_rshift(int_and(int_lshift(x, C2), C1), C2)
+    C = C1 >>u C2
+    => int_and(C, x)
+
+transopt_shl_and_lshr_narrow_mask_eqv_and_small_mask_7: uint_rshift(int_and(int_lshift(x, C1), C2), C1)
+    C = C2 >>u C1
+    => int_and(x, C)
+
+transopt_shl_and_neg8_eqv_mul_neg8_1: int_and(int_sub(7, int_lshift(C1, y)), -8)
+    C = C1 * -8
+    check y.known_eq_const(3)
+    => C
+
+transopt_shl_and_neg8_icmp1_eqv_false_1: int_eq(int_and(int_lshift(x, y), z), 1)
+    check z.known_eq_const(-8)
+    => 0
+
+transopt_shl_and_neg8_icmp1_eqv_false_2: int_eq(int_and(int_lshift(x, y), C1), 1)
+    check C1 == -8
+    => 0
+
+transopt_shl_ashr_and_mask_eqv_and_mask_7: uint_rshift(int_lshift(int_and(x, C1), C2), C2)
+    C = (C1 << C2) >>u C2
+    => int_and(x, C)
+
+transopt_shl_ashr_mask_eqv_and_shiftmask: int_lshift(int_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(C, x)
+
+transopt_shl_ashr_mask_eqv_and_shiftmask_1: int_lshift(uint_rshift(x, C1), C1)
+    C = -1 << C1
+    => int_and(C, x)
+
+transopt_shl_const_and_one_eqv_zero_1: int_and(int_lshift(y, x), 1)
+    check x.known_ge_const(1)
+    => 0
+
+transopt_shl_const_and_one_eqv_zero_2: int_and(int_lshift(y, C1), 1)
+    check C1 >= 1
+    => 0
+
+transopt_shl_const_eq_const_eqv_arg_eq_const: int_eq(int_lshift(25, x), 50)
+    => int_eq(x, 1)
+
+transopt_shl_const_shift_collapse: int_lshift(int_lshift(C1, x), C2)
+    C = C1 << C2
+    => int_lshift(C, x)
+
+transopt_shl_eq_zero_of_zero_one_2: int_eq(int_lshift(C1, y), 0)
+    check C1 == C1 & 1
+    => int_eq(C1, 0)
+
+transopt_shl_four_eqv_triple_add: int_add(int_mul(x, 3), x)
+    => int_lshift(x, 2)
+
+transopt_shl_mul_const_eqv_mul_const: int_mul(int_lshift(x, 1), C1)
+    C = C1 * 2
+    => int_mul(x, C)
+
+transopt_shl_mul_equiv_mul: int_lshift(int_mul(x, C1), 1)
+    C = C1 * 2
+    => int_mul(x, C)
+
+transopt_shl_shl_one_eqv_shl_const: int_lshift(int_lshift(1, y), 5)
+    => int_lshift(32, y)
+
+transopt_shl_sub_eqv_sub_shl_1: int_sub(int_lshift(C1, z), int_lshift(C2, z))
+    C = C1 - C2
+    => int_lshift(C, z)
+
+transopt_shl_zero_identity: int_lshift(x, 0)
+    => x
+
+transopt_shr_ne_one_eqv_ne_two: int_ne(int_rshift(4, x), 1)
+    => int_ne(x, 2)
+
+transopt_shr_ne_one_eqv_ne_two_1: int_ne(uint_rshift(4, x), 1)
+    => int_ne(x, 2)
+
+transopt_shr_neq_eqv_cmp_zero_3: int_ne(uint_rshift(C1, x), C1)
+    check C1 != 0
+    => int_ne(x, 0)
+
+transopt_slt_ne_max_elim_3: int_or(uint_lt(x, y), int_ne(x, z))
+    check z.known_eq_const(-1)
+    => int_ne(x, z)
+
+transopt_slt_ne_max_elim_5: int_or(uint_lt(x, y), int_ne(x, C1))
+    check C1 == -1
+    => int_ne(x, C1)
+
+transopt_square_and_one_eqv_and_one_1: int_and(int_mul(x, x), y)
+    check y.known_eq_const(1)
+    => int_and(x, y)
+
+transopt_square_and_one_eqv_and_one_2: int_and(int_mul(x, x), C1)
+    check C1 == 1
+    => int_and(x, C1)
+
+transopt_square_and_three_eqv_and_one_1: int_and(int_mul(x, x), y)
+    check y.known_eq_const(3)
+    => int_and(x, 1)
+
+transopt_square_and_three_eqv_and_one_4: int_and(int_mul(x, x), C1)
+    check C1 == 3
+    => int_and(x, 1)
+
+transopt_sub_add_cancel_right: int_add(int_sub(x, y), y)
+    => x
+
+transopt_sub_add_const_eqv_add_const: int_add(int_sub(x, C1), C2)
+    C = C2 - C1
+    => int_add(x, C)
+
+transopt_sub_add_const_eqv_sub_const: int_sub(C2, int_add(x, C1))
+    C = C2 - C1
+    => int_sub(C, x)
+
+transopt_sub_add_const_fold: int_add(int_sub(C1, x), C2)
+    C = C1 + C2
+    => int_sub(C, x)
+
+transopt_sub_add_minus1_eqv_xor_add: int_sub(int_add(x, -1), C1)
+    C = C1 ^ -1
+    => int_add(x, C)
+
+transopt_sub_add_neg1_eqv_xor_add: int_add(int_sub(x, C1), -1)
+    C = C1 ^ -1
+    => int_add(x, C)
+
+transopt_sub_add_sub_cancel: int_sub(int_add(x, y), x)
+    => y
+
+transopt_sub_compare_zero_eq_ne: int_eq(int_sub(x, y), 0)
+    => int_eq(x, y)
+
+transopt_sub_compare_zero_ne: int_ne(int_sub(x, y), 0)
+    => int_ne(x, y)
+
+transopt_sub_eq_cmp_swap: int_eq(int_sub(C1, x), C2)
+    C = C1 - C2
+    => int_eq(x, C)
+
+transopt_sub_eq_eqv_eq_zero: int_eq(int_sub(y, x), y)
+    => int_eq(x, 0)
+
+transopt_sub_mul_eight_eqv_shl_diff_3: int_sub(int_mul(C1, z), int_mul(C2, z))
+    C = C1 - C2
+    check z.known_eq_const(8)
+    => int_lshift(C, 3)
+
+transopt_sub_mul_eight_eqv_shl_diff_5: int_sub(int_mul(C1, z), int_mul(C2, z))
+    C = (C1 - C2) << 3
+    check z.known_eq_const(8)
+    => C
+
+transopt_sub_mul_eqv_mul_sub_one: int_sub(x, int_mul(C1, x))
+    C = 1 - C1
+    => int_mul(x, C)
+
+transopt_sub_mul_eqv_mul_sub_one: int_sub(x, int_mul(x, C1))
+    C = 1 - C1
+    => int_mul(x, C)
+
+transopt_sub_mul_three_eqv_mul_neg_two_1: int_sub(x, int_mul(y, x))
+    check y.known_eq_const(3)
+    => int_mul(x, -2)
+
+transopt_sub_mul_three_eqv_mul_neg_two_3: int_sub(C1, int_mul(y, C1))
+    C = C1 * -2
+    check y.known_eq_const(3)
+    => C
+
+transopt_sub_mul_three_eqv_mul_neg_two_4: int_sub(x, int_mul(C1, x))
+    check C1 == 3
+    => int_mul(x, -2)
+
+transopt_sub_ne_self_eqv_ne_zero: int_ne(int_sub(x, y), x)
+    => int_ne(y, 0)
+
+transopt_sub_neg_chain_eqv_single_sub: int_sub(2, int_sub(x, C1))
+    C = C1 + 2
+    => int_sub(C, x)
+
+transopt_sub_neg_com_one: int_sub(int_neg(x), int_invert(x))
+    => 1
+
+transopt_sub_neg_eqv_add: int_sub(x, int_neg(y))
+    => int_add(x, y)
+
+transopt_sub_not_not: int_sub(int_invert(x), int_invert(y))
+    => int_sub(y, x)
+
+transopt_sub_self_eqv_zero: int_sub(x, x)
+    => 0
+
+transopt_sub_shift_sub_eqv_shift: int_sub(2, int_lshift(int_sub(1, x), 1))
+    => int_lshift(x, 1)
+
+transopt_sub_sub_const_eqv_sub_sum_const: int_sub(int_sub(z, C1), C2)
+    C = C1 + C2
+    => int_sub(z, C)
+
+transopt_sub_sub_const_fold: int_sub(int_sub(C1, x), C2)
+    C = C1 - C2
+    => int_sub(C, x)
+
+transopt_sub_sub_eq_sub_eq: int_eq(int_sub(x, z), int_sub(y, z))
+    => int_eq(x, y)
+
+transopt_sub_sub_ne_sub_ne: int_ne(int_sub(x, z), int_sub(y, z))
+    => int_ne(x, y)
+
+transopt_sub_subx_neg: int_sub(int_sub(x, y), x)
+    => int_neg(y)
+
+transopt_sub_sum_eqv_neg_rhs: int_sub(x, int_add(y, x))
+    => int_sub(0, y)
+
+transopt_sub_sum_eqv_neg_rhs_1: int_sub(x, int_add(C1, x))
+    C = 0 - C1
+    => C
+
+transopt_sub_via_xor_not_eqv_sub: int_invert(int_add(x, int_xor(y, -1)))
+    => int_sub(y, x)
+
+transopt_sub_xor_neg1_eqv_add_inc: int_sub(C1, int_xor(x, -1))
+    C = C1 + 1
+    => int_add(x, C)
+
+transopt_sub_xor_neg1_eqv_add_xor_neg1: int_xor(int_sub(C1, y), -1)
+    C = C1 ^ -1
+    => int_add(y, C)
+
+transopt_sub_zero_simplify_1: int_sub(x, y)
+    check y.known_eq_const(0)
+    => x
+
+transopt_sub_zero_simplify_2: int_sub(x, C1)
+    check C1 == 0
+    => x
+
+transopt_uge_or_eq_allones_eqv_uge_3: int_or(uint_ge(x, y), int_eq(x, -1))
+    => uint_ge(x, y)
+
+transopt_uge_or_eqv_uge_with_all_ones_3: int_or(int_eq(x, -1), uint_ge(x, y))
+    => uint_ge(x, y)
+
+transopt_uge_or_ne_all_ones_true_1: int_or(int_ne(x, -1), uint_ge(x, y))
+    => 1
+
+transopt_uge_or_ne_minus1_true_1: int_or(uint_ge(x, y), int_ne(x, -1))
+    => 1
+
+transopt_ugt_and_eq_implies_eq_1: int_and(int_gt(x, y), int_eq(x, z))
+    check z.known_gt(y)
+    => int_eq(x, z)
+
+transopt_ugt_and_eq_implies_eq_4: int_and(int_gt(x, C1), int_eq(x, z))
+    check z.known_gt_const(C1)
+    => int_eq(x, z)
+
+transopt_ugt_and_eq_implies_eq_6: int_and(int_gt(x, y), int_eq(x, C1))
+    check y.known_lt_const(C1)
+    => int_eq(x, C1)
+
+transopt_ugt_and_eq_implies_eq_8: int_and(int_gt(x, C1), int_eq(x, C2))
+    check C2 > C1
+    => int_eq(x, C2)
+
+transopt_ugt_and_ne_neg1_eqv_ugt_3: int_and(uint_gt(y, x), int_ne(x, -1))
+    => uint_gt(y, x)
+
+transopt_ugt_or_ne_minus1_eqv_ne_minus1_1: int_or(uint_gt(y, x), int_ne(x, -1))
+    => int_ne(x, -1)
+
+transopt_ule_and_all_ones_eqv_all_ones_2: int_and(int_eq(x, -1), uint_le(y, x))
+    => int_eq(x, -1)
+
+transopt_ule_and_eq_neg1_eqv_eq_neg1_2: int_and(uint_le(y, x), int_eq(x, -1))
+    => int_eq(x, -1)
+
+transopt_ule_or_eq_minus1_redundant_3: int_or(int_eq(x, -1), uint_le(y, x))
+    => uint_le(y, x)
+
+transopt_ule_or_ne_all_ones_is_true_1: int_or(int_ne(x, -1), uint_le(y, x))
+    => 1
+
+transopt_ule_or_ne_all_ones_true_1: int_or(uint_le(y, x), int_ne(x, -1))
+    => 1
+
+transopt_ult_and_all_ones_eqv_false_1: int_and(int_eq(x, -1), uint_lt(x, y))
+    => 0
+
+transopt_ult_and_eq_neg1_is_false_1: int_and(int_and(uint_lt(x, y), int_eq(x, z)), int_eq(z, -1))
+    => 0
+
+transopt_ult_and_ne_neg1_eqv_ult_3: int_and(uint_lt(x, y), int_ne(x, -1))
+    => uint_lt(x, y)
+
+transopt_ult_and_ule_eqv_ult: int_and(int_lt(x, y), int_le(x, y))
+    => int_lt(x, y)
+
+transopt_ult_and_ule_eqv_ult_7: int_and(uint_lt(x, y), uint_le(x, y))
+    => uint_lt(x, y)
+
+transopt_ult_eq_or_ule: int_or(int_lt(x, y), int_eq(x, y))
+    => int_le(x, y)
+
+transopt_ult_eq_or_ule_3: int_or(uint_lt(x, y), int_eq(x, y))
+    => uint_le(x, y)
+
+transopt_ult_neq_bool_eqv: int_or(int_lt(x, y), int_lt(y, x))
+    => int_ne(x, y)
+
+transopt_ult_neq_bool_eqv_3: int_or(uint_lt(x, y), uint_lt(y, x))
+    => int_ne(x, y)
+
+transopt_ult_ugt_and_false: int_and(int_lt(x, y), int_gt(x, y))
+    => 0
+
+transopt_ult_ugt_and_false_3: int_and(uint_lt(x, y), uint_gt(x, y))
+    => 0
+
+transopt_ult_ugt_or_eqv_ne: int_or(int_lt(x, y), int_gt(x, y))
+    => int_ne(x, y)
+
+transopt_ult_ugt_or_eqv_ne_3: int_or(uint_lt(x, y), uint_gt(x, y))
+    => int_ne(x, y)
+
+transopt_xor_and_mask_equiv: int_xor(int_and(int_xor(x, -2), 1), x)
+    => int_and(x, -2)
+
+transopt_xor_and_or_eqv_and_or_1: int_or(int_and(int_xor(C1, x), C2), x)
+    C = C1 & C2
+    => int_or(C, x)
+
+transopt_xor_and_or_eqv_and_or_1: int_or(int_and(int_xor(x, C1), C2), x)
+    C = C1 & C2
+    => int_or(C, x)
+
+transopt_xor_and_or_eqv_or: int_or(int_xor(x, int_and(y, z)), y)
+    => int_or(x, y)
+
+transopt_xor_and_or_eqv_or_1: int_or(int_xor(C1, int_and(C2, z)), C2)
+    C = C1 | C2
+    => C
+
+transopt_xor_and_or_eqv_xor: int_xor(int_and(x, y), int_or(x, y))
+    => int_xor(x, y)
+
+transopt_xor_and_or_eqv_xor: int_xor(int_and(x, y), int_or(y, x))
+    => int_xor(x, y)
+
+transopt_xor_and_xor_eqv_or: int_xor(int_and(x, y), int_xor(x, y))
+    => int_or(x, y)
+
+transopt_xor_and_xor_eqv_zero_1: int_and(int_xor(x, C1), int_xor(x, C2))
+    check C1 ^ C2 == -1
+    => 0
+
+transopt_xor_and_xor_neg2_eqv_or_neg2: int_xor(int_and(int_xor(x, -2), 1), -2)
+    => int_or(x, -2)
+
+transopt_xor_andnot_eq_or: int_xor(int_and(int_invert(x), y), x)
+    => int_or(x, y)
+
+transopt_xor_andxor_eqv_or: int_xor(int_xor(x, y), int_and(x, y))
+    => int_or(x, y)
+
+transopt_xor_ashr_commute_15: int_xor(uint_rshift(C1, z), uint_rshift(C2, z))
+    C = C1 ^ C2
+    => uint_rshift(C, z)
+
+transopt_xor_ashr_commute_8: int_xor(int_rshift(C1, z), int_rshift(C2, z))
+    C = C1 ^ C2
+    => int_rshift(C, z)
+
+transopt_xor_cmpl_and_eqv_and: int_and(int_xor(int_xor(y, x), -1), x)
+    => int_and(x, y)
+
+transopt_xor_const_eq_eqv: int_eq(int_xor(x, z), int_xor(y, z))
+    => int_eq(x, y)
+
+transopt_xor_const_icmp_ne_cancel: int_ne(int_xor(x, z), int_xor(y, z))
+    => int_ne(x, y)
+
+transopt_xor_const_reorder: int_xor(int_xor(C1, z), C2)
+    C = C1 ^ C2
+    => int_xor(C, z)
+
+transopt_xor_convert_not_convert_not: int_xor(int_invert(x), int_invert(y))
+    => int_xor(x, y)
+
+transopt_xor_de_morgan: int_xor(int_or(int_invert(x), y), int_or(x, int_invert(y)))
+    => int_xor(x, y)
+
+transopt_xor_eq_commute_const: int_eq(int_xor(C1, z), C2)
+    C = C1 ^ C2
+    => int_eq(C, z)
+
+transopt_xor_icmp_eq_eqv_icmp_eq: int_eq(int_xor(x, C1), C2)
+    C = C1 ^ C2
+    => int_eq(x, C)
+
+transopt_xor_masked_eqv_mask_xor_1: int_xor(int_and(C1, z), int_and(C2, z))
+    C = C1 ^ C2
+    => int_and(C, z)
+
+transopt_xor_ne_self_eqv_ne_zero: int_ne(int_xor(y, x), x)
+    => int_ne(y, 0)
+
+transopt_xor_not_add_eqv_sub_const: int_add(int_invert(x), C1)
+    C = C1 - 1
+    => int_sub(C, x)
+
+transopt_xor_not_and_eqv_and: int_and(int_xor(x, int_xor(y, -1)), x)
+    => int_and(x, y)
+
+transopt_xor_not_and_xor_eqv_and: int_xor(int_and(int_invert(y), x), x)
+    => int_and(x, y)
+
+transopt_xor_not_ashr_comm_1: int_rshift(int_xor(C1, y), 5)
+    C = C1 >> 5
+    check y.known_eq_const(-1)
+    => int_xor(C, y)
+
+transopt_xor_of_or_and_eqv_xor: int_xor(int_or(x, y), int_and(x, y))
+    => int_xor(x, y)
+
+transopt_xor_one_and_not_eqv_or_neg2: int_xor(int_and(int_invert(x), 1), -1)
+    => int_or(x, -2)
+
+transopt_xor_or_neq_equiv_or_xor_3: int_ne(int_or(C1, int_xor(C2, z)), C1)
+    C = C1 | (C2 ^ 1)
+    check z.known_eq_const(-2)
+    => int_ne(C, -1)
+
+transopt_xor_or_xor_not_eqv_or_const_not_1: int_or(int_xor(C1, int_xor(y, -1)), y)
+    C = C1 ^ -1
+    => int_or(y, C)
+
+transopt_xor_or_xor_not_eqv_or_not_1: int_or(y, int_xor(int_xor(C1, y), -1))
+    C = C1 ^ -1
+    => int_or(y, C)
+
+transopt_xor_self_with_not_eqv_negone: int_xor(x, int_invert(x))
+    => -1
+
+transopt_xor_shl7_minus128_eqv_shl7_xor_minus1_1: int_xor(int_lshift(C1, y), -128)
+    C = C1 ^ -1
+    check y.known_eq_const(7)
+    => int_lshift(C, y)
+
+transopt_xor_shl_distribute_1: int_xor(int_lshift(C1, z), int_lshift(C2, z))
+    C = C1 ^ C2
+    => int_lshift(C, z)
+
+transopt_xor_swap_ne_eqv: int_ne(int_xor(C1, z), C2)
+    C = C1 ^ C2
+    => int_ne(C, z)
+
+transopt_xor_xor_and_eqv_or: int_xor(int_xor(x, y), int_and(y, x))
+    => int_or(x, y)
+
+transopt_xor_xor_comm: int_xor(int_xor(x, y), x)
+    => y
+
+transopt_xor_xor_ior_to_and: int_xor(int_xor(x, y), int_or(x, y))
+    => int_and(x, y)
+
+transopt_xor_xor_or_x_eqv_xor_or_x_1: int_or(int_xor(int_xor(C1, x), C2), x)
+    C = C1 ^ C2
+    => int_or(C, x)
+
+transopt_xor_xor_self: int_xor(x, int_xor(x, y))
+    => y
+
+transopt_xor_xor_xor: int_xor(int_xor(x, y), int_xor(x, z))
+    => int_xor(y, z)
+
+transopt_xor_zero_identity: int_xor(0, x)
+    => x
+
+transopt_zext_nneg_sext_ugt_eqv_16: int_and(int_lt(y, z), int_gt(C1, y))
+    check z.known_gt_const(C1)
+    => int_gt(C1, y)
+
+transopt_zext_nneg_sext_ugt_eqv_1: int_and(int_lt(y, z), int_gt(x, y))
+    check z.known_gt(x)
+    => int_gt(x, y)
+
+transopt_zext_nneg_sext_ugt_eqv_25: int_and(int_lt(y, C1), int_gt(x, y))
+    check x.known_lt_const(C1)
+    => int_gt(x, y)
+
+transopt_zext_nneg_sext_ugt_eqv_32: int_and(int_lt(y, C1), uint_gt(x, y))
+    check C1 + C1 == 0
+    check x.known_lt_const(C1)
+    => int_gt(x, y)
+
+transopt_zext_nneg_sext_ugt_eqv_48: int_and(int_lt(y, C2), int_gt(C1, y))
+    check C1 < C2
+    => int_gt(C1, y)
+
+transopt_zext_nneg_sext_ugt_eqv_53: int_and(int_lt(y, C2), uint_gt(C1, y))
+    check C2 + C2 == 0
+    check C1 < C2
+    => int_gt(C1, y)
+
+transopt_zext_nneg_sext_ule_eqv_16: int_or(int_gt(y, z), int_le(C1, y))
+    check z.known_ge_const(C1)
+    => int_le(C1, y)
+
+transopt_zext_nneg_sext_ule_eqv_1: int_or(int_gt(y, z), int_le(x, y))
+    check x.known_le(z)
+    => int_le(x, y)
+
+transopt_zext_nneg_sext_ule_eqv_24: int_or(int_gt(y, C1), int_le(x, y))
+    check x.known_le_const(C1)
+    => int_le(x, y)
+
+transopt_zext_nneg_sext_ule_eqv_32: int_or(int_gt(y, C2), int_le(C1, y))
+    check C1 <= C2
+    => int_le(C1, y)
+
