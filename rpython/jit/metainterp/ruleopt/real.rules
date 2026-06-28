@@ -411,10 +411,6 @@ transopt_add_const_eqv_cmp_shift: int_eq(int_add(x, C1), C2)
     C = C2 - C1
     => int_eq(x, C)
 
-transopt_add_const_fold: int_add(int_add(x, C1), C2)
-    C = C1 + C2
-    => int_add(x, C)
-
 transopt_add_const_reassociate: int_add(C1, int_add(y, C2))
     C = C1 + C2
     => int_add(y, C)
@@ -469,9 +465,6 @@ transopt_add_sub_and_eqv_or: int_sub(int_add(y, x), int_and(x, y))
 transopt_add_sub_commute_const: int_add(C1, int_sub(C2, y))
     C = C1 + C2
     => int_sub(C, y)
-
-transopt_add_sub_const_cancel: int_sub(int_add(x, y), y)
-    => x
 
 transopt_add_sub_const_commute: int_add(C1, int_sub(y, C2))
     C = C1 - C2
@@ -918,15 +911,8 @@ transopt_and_or_idempotent_eqv_id: int_or(x, int_and(x, y))
 transopt_and_or_inverted_absorb: int_and(int_or(int_invert(x), y), x)
     => int_and(x, y)
 
-transopt_and_or_mask_combine_1: int_or(int_and(x, C1), int_and(x, C2))
-    C = C1 | C2
-    => int_and(x, C)
-
 transopt_and_or_not_eqv_and: int_and(y, int_or(int_invert(y), x))
     => int_and(y, x)
-
-transopt_and_or_one_eqv_one: int_or(int_and(x, 1), 1)
-    => 1
 
 transopt_and_or_xor_not_eqv_and: int_and(int_or(x, int_xor(y, -1)), y)
     => int_and(x, y)
@@ -1068,9 +1054,6 @@ transopt_bit_ior_zero_identity: int_or(x, 0)
 transopt_bit_not_add_neg_one_to_neg: int_invert(int_add(x, -1))
     => int_neg(x)
 
-transopt_bit_not_involution: int_invert(int_invert(x))
-    => x
-
 transopt_bit_not_negate_eq_sub_one: int_invert(int_neg(x))
     => int_sub(x, 1)
 
@@ -1145,18 +1128,6 @@ transopt_cmp_op_inverted_and: int_and(c, int_invert(c))
 
 transopt_com_add_neg: int_invert(int_add(-1, x))
     => int_neg(x)
-
-transopt_combine_bitwise_constants_and: int_and(int_and(x, C1), C2)
-    C = C1 & C2
-    => int_and(x, C)
-
-transopt_combine_bitwise_constants_or: int_or(int_or(x, C1), C2)
-    C = C1 | C2
-    => int_or(x, C)
-
-transopt_combine_bitwise_constants_xor: int_xor(int_xor(x, C1), C2)
-    C = C1 ^ C2
-    => int_xor(x, C)
 
 transopt_distribute_add_mul_sub_const_eqv_mul_2: int_sub(int_mul(int_add(x, C2), C1), q)
     check q.known_eq_const(C2 * C1)
@@ -1254,9 +1225,6 @@ transopt_eq_pointer_plus_eq: int_eq(int_add(x, y), int_add(x, z))
 transopt_eq_pointer_plus_ne: int_ne(int_add(x, y), int_add(x, z))
     => int_ne(y, z)
 
-transopt_eq_self_bool: int_eq(x, x)
-    => 1
-
 transopt_eq_sub_add_const_commute: int_eq(int_sub(x, C1), C2)
     C = C2 + C1
     => int_eq(x, C)
@@ -1332,41 +1300,6 @@ transopt_le_xor_true_to_gt: int_xor(int_le(x, y), 1)
 
 transopt_le_xor_true_to_gt_3: int_xor(uint_le(x, y), 1)
     => uint_gt(x, y)
-
-transopt_lsh16_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh16_rsh_and_mask_2: int_lshift(uint_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh32x64_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh32x64_rsh_and_mask_2: int_lshift(uint_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh8_rsh_mask: int_lshift(int_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh8_rsh_mask_4: int_lshift(uint_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh_of_rsh_and_mask: int_lshift(int_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh_of_rsh_and_mask_4: int_lshift(uint_rshift(x, C1), C1)
-    C = -1 << C1
-    => int_and(x, C)
-
-transopt_lsh_zero_is_zero: int_lshift(0, x)
-    => 0
 
 transopt_lshift_cmp_self_nonzero_1: int_eq(int_lshift(C1, y), y)
     check C1 != 0
@@ -1487,9 +1420,6 @@ transopt_minus_pointer_plus_addr: int_sub(int_add(C1, z), C2)
     C = C1 - C2
     => int_add(C, z)
 
-transopt_minus_zero_identity: int_sub(x, 0)
-    => x
-
 transopt_mul7_add_eqv_shl3: int_add(int_mul(x, 7), x)
     => int_lshift(x, 3)
 
@@ -1518,9 +1448,6 @@ transopt_mul_neg_one_real_1: int_mul(x, y)
 transopt_mul_neg_one_real_2: int_mul(x, C1)
     check C1 == -1
     => int_neg(x)
-
-transopt_mul_one_elim: int_mul(x, 1)
-    => x
 
 transopt_mul_one_id: int_mul(1, x)
     => x
@@ -1585,9 +1512,6 @@ transopt_mul_zero_2: int_mul(x, C1)
     => C1
 
 transopt_mul_zero_left: int_mul(0, x)
-    => 0
-
-transopt_mul_zero_right: int_mul(x, 0)
     => 0
 
 transopt_ne_add_cancel_left: int_ne(int_add(x, y), x)
@@ -1686,9 +1610,6 @@ transopt_ne_minus_cmp_unsigned: int_ne(int_sub(C1, x), C2)
 transopt_ne_negate_commutes: int_ne(int_neg(x), int_neg(y))
     => int_ne(x, y)
 
-transopt_ne_self_bool: int_ne(x, x)
-    => 0
-
 transopt_ne_sub_add_const_commute: int_ne(int_sub(x, C1), C2)
     C = C2 + C1
     => int_ne(x, C)
@@ -1711,9 +1632,6 @@ transopt_neg_mul_eqv_sub_zero: int_mul(x, -1)
 
 transopt_neg_mul_neg_cancel: int_neg(int_mul(x, int_neg(y)))
     => int_mul(x, y)
-
-transopt_neg_neg_id: int_neg(int_neg(x))
-    => x
 
 transopt_neg_neg_sub: int_neg(int_sub(x, y))
     => int_sub(y, x)
@@ -2223,9 +2141,6 @@ transopt_or_xor_xor_eqv_and: int_xor(int_or(y, x), int_xor(y, x))
 transopt_or_zero_identity: int_or(0, x)
     => x
 
-transopt_plus_zero_identity: int_add(x, 0)
-    => x
-
 transopt_pointer_diff_minus: int_sub(int_sub(x, z), int_sub(y, z))
     => int_sub(x, y)
 
@@ -2281,18 +2196,6 @@ transopt_reassoc_add_sub_comm_const: int_add(int_sub(z, C1), C2)
 
 transopt_redundant_or_bool_eqv: int_or(int_or(c, d), c)
     => int_or(c, d)
-
-transopt_rsh_by_zero: int_rshift(x, 0)
-    => x
-
-transopt_rsh_by_zero_1: uint_rshift(x, 0)
-    => x
-
-transopt_rsh_const_zero: int_rshift(0, x)
-    => 0
-
-transopt_rsh_const_zero_1: uint_rshift(0, x)
-    => 0
 
 transopt_rshift_all_ones_signed: int_rshift(-1, x)
     => -1
@@ -2404,9 +2307,6 @@ transopt_shl_sub_eqv_sub_shl_1: int_sub(int_lshift(C1, z), int_lshift(C2, z))
     C = C1 - C2
     => int_lshift(C, z)
 
-transopt_shl_zero_identity: int_lshift(x, 0)
-    => x
-
 transopt_shr_ne_one_eqv_ne_two: int_ne(int_rshift(4, x), 1)
     => int_ne(x, 2)
 
@@ -2444,16 +2344,8 @@ transopt_square_and_three_eqv_and_one_4: int_and(int_mul(x, x), C1)
 transopt_sub_add_cancel_right: int_add(int_sub(x, y), y)
     => x
 
-transopt_sub_add_const_eqv_add_const: int_add(int_sub(x, C1), C2)
-    C = C2 - C1
-    => int_add(x, C)
-
 transopt_sub_add_const_eqv_sub_const: int_sub(C2, int_add(x, C1))
     C = C2 - C1
-    => int_sub(C, x)
-
-transopt_sub_add_const_fold: int_add(int_sub(C1, x), C2)
-    C = C1 + C2
     => int_sub(C, x)
 
 transopt_sub_add_minus1_eqv_xor_add: int_sub(int_add(x, -1), C1)
@@ -2527,19 +2419,8 @@ transopt_sub_neg_eqv_add: int_sub(x, int_neg(y))
 transopt_sub_not_not: int_sub(int_invert(x), int_invert(y))
     => int_sub(y, x)
 
-transopt_sub_self_eqv_zero: int_sub(x, x)
-    => 0
-
 transopt_sub_shift_sub_eqv_shift: int_sub(2, int_lshift(int_sub(1, x), 1))
     => int_lshift(x, 1)
-
-transopt_sub_sub_const_eqv_sub_sum_const: int_sub(int_sub(z, C1), C2)
-    C = C1 + C2
-    => int_sub(z, C)
-
-transopt_sub_sub_const_fold: int_sub(int_sub(C1, x), C2)
-    C = C1 - C2
-    => int_sub(C, x)
 
 transopt_sub_sub_eq_sub_eq: int_eq(int_sub(x, z), int_sub(y, z))
     => int_eq(x, y)
