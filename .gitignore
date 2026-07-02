@@ -68,3 +68,4 @@ lib-python/3/test/data/*.txt
 venv/*
 benchmark/*
 benchmarks/*
+pypy/goal/pypy3.11-c
